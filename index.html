@@ -195,6 +195,7 @@
       font-weight: 600;
     }
 
+    /* ESTILOS NUBANK (OCULTOS TEMPORALMENTE) */
     .nubank-sub-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -482,7 +483,8 @@
     <div class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('balance')">Balance</button>
       <button class="tab-btn" onclick="switchTab('calendario')">Calendario</button>
-      <button class="tab-btn" onclick="switchTab('nubank')">Nubank</button>
+      <!-- PESTAÑA NUBANK OCULTA: Quita style="display: none;" para volver a mostrarla -->
+      <button class="tab-btn" onclick="switchTab('nubank')" style="display: none;">Nubank</button>
     </div>
 
     <div id="loadingView" class="loading">Cargando datos directos de Google Sheets...</div>
@@ -528,7 +530,8 @@
       </div>
     </div>
 
-    <div id="nubankView" class="view-section">
+    <!-- VISTA NUBANK OCULTA: Se mantiene intacta en el DOM -->
+    <div id="nubankView" class="view-section" style="display: none !important;">
       <div class="section-block">
         <div class="section-title">TARJETA NUBANK</div>
         <div class="total-card">
@@ -563,12 +566,12 @@
   <script>
     const sheetID = "1wVYYrD0tjt-InNRNP5zw-pvNLb5oLZqiwnVnhx2fSJ4";
     const sheetNameDetalle = "Detalle";
-    const sheetNameNubank = "Nubank";
+    // const sheetNameNubank = "Nubank"; // Oculto temporalmente
 
     let dataDetalle = [];
-    let dataNubank = [];
+    // let dataNubank = []; // Oculto temporalmente
 
-    const LIMITE_TOTAL_NUBANK = 2800000;
+    // const LIMITE_TOTAL_NUBANK = 2800000; // Oculto temporalmente
 
     const MESES_NOMBRES = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", 
@@ -612,10 +615,13 @@
       } else if (tab === 'calendario') {
         document.querySelectorAll('.tab-btn')[1].classList.add('active');
         document.getElementById('calendarioView').classList.add('active');
-      } else if (tab === 'nubank') {
+      } 
+      /* LÓGICA PESTAÑA NUBANK OCULTA
+      else if (tab === 'nubank') {
         document.querySelectorAll('.tab-btn')[2].classList.add('active');
         document.getElementById('nubankView').classList.add('active');
       }
+      */
     }
 
     function toggleTablaDetalle() {
@@ -630,6 +636,7 @@
       }
     }
 
+    /* FUNCIÓN TABLA NUBANK OCULTA
     function toggleTablaNubank() {
       const wrapper = document.getElementById('tablaNubankWrapper');
       const btn = document.querySelector('#nubankView .btn-toggle-tabla');
@@ -641,6 +648,7 @@
         btn.innerText = '🙈 OCULTAR REGISTRO NUBANK';
       }
     }
+    */
 
     function parseCSV(text) {
       let lines = text.split("\n");
@@ -703,20 +711,26 @@
       try {
         let timeStamp = new Date().getTime();
         let urlDetalle = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameDetalle)}&t=${timeStamp}`;
-        let urlNubank = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameNubank)}&t=${timeStamp}`;
+        
+        // Se omite la descarga de Nubank mientras esté oculto para mayor velocidad
+        let resDetalle = await fetch(urlDetalle);
+        if (!resDetalle.ok) throw new Error("Error al descargar la hoja.");
 
+        let textDetalle = await resDetalle.text();
+        dataDetalle = parseCSV(textDetalle);
+
+        /* CÓDIGO ORIGINAL DE CARGA CON NUBANK:
+        let urlNubank = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameNubank)}&t=${timeStamp}`;
         let [resDetalle, resNubank] = await Promise.all([
           fetch(urlDetalle),
           fetch(urlNubank)
         ]);
-
         if (!resDetalle.ok || !resNubank.ok) throw new Error("Error al descargar las hojas.");
-
         let textDetalle = await resDetalle.text();
         let textNubank = await resNubank.text();
-
         dataDetalle = parseCSV(textDetalle);
         dataNubank = parseCSV(textNubank);
+        */
 
         document.getElementById('loadingView').style.display = 'none';
         renderTodo();
@@ -730,8 +744,8 @@
       renderBalance();
       renderTablaDetalle();
       renderCalendario();
-      renderNubank();
-      renderTablaNubank();
+      // renderNubank();      // Oculto temporalmente
+      // renderTablaNubank(); // Oculto temporalmente
     }
 
     function renderBalance() {
@@ -805,6 +819,7 @@
       tabla.innerHTML = htmlHead + htmlBody;
     }
 
+    /* RENDER TABLA NUBANK OCULTA
     function renderTablaNubank() {
       const tabla = document.getElementById('tablaNubankContent');
       if (!Array.isArray(dataNubank) || dataNubank.length === 0) {
@@ -823,6 +838,7 @@
 
       tabla.innerHTML = htmlHead + htmlBody;
     }
+    */
 
     function renderCalendario() {
       let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
@@ -914,6 +930,7 @@
       calGrid.innerHTML = html;
     }
 
+    /* RENDER NUBANK OCULTO
     function renderNubank() {
       let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
       let añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
@@ -1015,6 +1032,7 @@
         `;
       });
     }
+    */
 
     // Inicialización
     inicializarFiltros();
