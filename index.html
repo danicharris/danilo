@@ -195,6 +195,81 @@
       font-weight: 600;
     }
 
+    /* BOTONES INGRESO / GASTO DESPLEGABLES */
+    .action-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-ingreso {
+      background: rgba(0, 255, 136, 0.16);
+      border: 1px solid rgba(0, 255, 136, 0.55);
+      color: var(--accent-green);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: all 0.2s ease;
+    }
+    .btn-ingreso:hover, .btn-ingreso.open {
+      background: rgba(0, 255, 136, 0.28);
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+    }
+    .btn-gasto {
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid rgba(255, 51, 102, 0.55);
+      color: var(--accent-red);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: all 0.2s ease;
+    }
+    .btn-gasto:hover, .btn-gasto.open {
+      background: rgba(255, 51, 102, 0.28);
+      box-shadow: 0 0 12px rgba(255, 51, 102, 0.2);
+    }
+
+    .mov-form-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mov-form-panel.active {
+      display: flex;
+    }
+
+    .btn-confirm-ingreso {
+      width: 100%;
+      background: rgba(0, 255, 136, 0.22);
+      border: 1px solid rgba(0, 255, 136, 0.6);
+      color: var(--accent-green);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-confirm-gasto {
+      width: 100%;
+      background: rgba(255, 51, 102, 0.22);
+      border: 1px solid rgba(255, 51, 102, 0.6);
+      color: var(--accent-red);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* ESTILOS PRESUPUESTO CON REGISTROS */
     .form-grid-2 {
       display: grid;
@@ -477,10 +552,12 @@
       justify-content: space-between;
       padding: 6px;
       position: relative;
+      cursor: pointer;
     }
     .cal-cell.empty {
       background: transparent;
       border: none;
+      cursor: default;
     }
     .cal-cell.has-expense {
       background: rgba(255, 51, 102, 0.22);
@@ -517,13 +594,6 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .loading {
-      text-align: center;
-      padding: 40px;
-      color: var(--text-sub);
-      font-size: 13px;
-    }
-
     .btn-toggle-tabla {
       width: 100%;
       background: rgba(58, 134, 255, 0.12);
@@ -551,7 +621,7 @@
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.3);
       margin-top: 6px;
-      max-height: 380px;
+      max-height: 340px;
       overflow-y: auto;
     }
 
@@ -593,7 +663,7 @@
       <div class="header-actions">
         <select id="selectMes" class="filter-select" onchange="renderTodo()"></select>
         <select id="selectAño" class="filter-select" onchange="renderTodo()"></select>
-        <button class="refresh-btn" onclick="cargarDatos()">🔄</button>
+        <button class="refresh-btn" onclick="renderTodo()" title="Sincronizar hoy">🔄</button>
       </div>
     </div>
 
@@ -605,19 +675,46 @@
       <button class="tab-btn" onclick="switchTab('nubank')" style="display: none;">Nubank</button>
     </div>
 
-    <div id="loadingView" class="loading">Cargando datos directos de Google Sheets...</div>
-
     <div id="balanceView" class="view-section active">
       <div class="section-block">
         <div class="section-title">BALANCE GENERAL</div>
         <div class="total-card">
           <div class="total-title">Balance Total</div>
           <div class="total-amount" id="balTotalNum">$0</div>
-          <div class="total-sub" id="balTotalCuentas">0 CUENTAS ACTIVAS</div>
+          <div class="total-sub" id="balTotalCuentas">3 CUENTAS ACTIVAS</div>
         </div>
+
+        <!-- BOTONES VERDE / ROJO DESPLEGABLES -->
+        <div class="action-pair">
+          <button id="btnAbrirIngreso" class="btn-ingreso" onclick="toggleFormMovimiento('ingreso')">+ INGRESO</button>
+          <button id="btnAbrirGasto" class="btn-gasto" onclick="toggleFormMovimiento('gasto')">- GASTO</button>
+        </div>
+
+        <div id="panelMovimiento" class="mov-form-panel">
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="movFecha">Fecha</label>
+              <input type="date" id="movFecha" class="field-input">
+            </div>
+            <div>
+              <label class="field-label" for="movMonto">Monto ($)</label>
+              <input type="number" id="movMonto" class="field-input" placeholder="Ej. 150000" min="1" inputmode="numeric">
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="movCuenta">Cuenta</label>
+            <select id="movCuenta" class="field-select">
+              <option value="Bancolombia">Bancolombia</option>
+              <option value="Nequi">Nequi</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+          </div>
+          <button id="btnGuardarMovimiento" class="btn-confirm-ingreso" onclick="guardarMovimiento()">GUARDAR INGRESO</button>
+        </div>
+
         <div id="cuentasContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
         
-        <button class="btn-toggle-tabla" onclick="toggleTablaDetalle()">📊 VER REGISTRO DETALLE</button>
+        <button id="btnToggleDetalle" class="btn-toggle-tabla" onclick="toggleTablaDetalle()">📊 VER REGISTRO DETALLE</button>
         <div id="tablaWrapper" class="tabla-wrapper">
           <table class="tabla-detalle" id="tablaDetalleContent"></table>
         </div>
@@ -645,15 +742,19 @@
             <div class="cal-day-header">J</div><div class="cal-day-header">V</div><div class="cal-day-header">S</div><div class="cal-day-header">D</div>
           </div>
         </div>
+
+        <button id="btnToggleCalDetalle" class="btn-toggle-tabla" onclick="toggleTablaCalendario()">📊 VER GASTOS DEL MES</button>
+        <div id="tablaCalWrapper" class="tabla-wrapper">
+          <table class="tabla-detalle" id="tablaCalContent"></table>
+        </div>
       </div>
     </div>
 
-    <!-- PESTAÑA PRESUPUESTO: SOLO CATEGORÍA Y MONTO -->
+    <!-- PESTAÑA PRESUPUESTO: INTACTA (SOLO CATEGORÍA Y MONTO) -->
     <div id="presupuestoView" class="view-section">
       <div class="section-block">
         <div class="section-title" id="tituloPresupuesto">PRESUPUESTO MANUAL</div>
 
-        <!-- FORMULARIO PARA AGREGAR GASTO -->
         <div class="card" style="gap:10px;">
           <div class="form-grid-2">
             <div>
@@ -671,7 +772,6 @@
           <button class="btn-guardar" onclick="agregarRegistroPresupuesto()">💾 GUARDAR GASTO</button>
         </div>
 
-        <!-- BARRA MERCADO -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <div>
@@ -689,7 +789,6 @@
           <div id="mercadoBadge"></div>
         </div>
 
-        <!-- BARRA GASOLINA -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <div>
@@ -707,7 +806,6 @@
           <div id="gasolinaBadge"></div>
         </div>
 
-        <!-- BARRA TOTAL -->
         <div class="total-card" style="text-align:left;">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <div class="total-title">Total Gastado</div>
@@ -724,7 +822,6 @@
           <div id="totalBadge" style="margin-top:4px;"></div>
         </div>
 
-        <!-- HISTORIAL GUARDADO -->
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <span style="font-size:11px; font-weight:800; color:var(--text-sub); letter-spacing:0.6px;">REGISTROS GUARDADOS</span>
           <div class="filtro-chips">
@@ -771,10 +868,8 @@
   </div>
 
   <script>
-    const sheetID = "1wVYYrD0tjt-InNRNP5zw-pvNLb5oLZqiwnVnhx2fSJ4";
-    const sheetNameDetalle = "Detalle";
-
-    let dataDetalle = [];
+    const MOVIMIENTOS_KEY = "finanzas_movimientos_local_v1";
+    let tipoMovimientoActivo = null;
     let filtroRegistrosActual = "todos";
 
     const LIMITE_MERCADO = 1000000;
@@ -785,6 +880,14 @@
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", 
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ];
+
+    function obtenerFechaHoyISO() {
+      const hoy = new Date();
+      const y = hoy.getFullYear();
+      const m = String(hoy.getMonth() + 1).padStart(2, "0");
+      const d = String(hoy.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
     function inicializarFiltros() {
       const hoy = new Date();
@@ -811,6 +914,8 @@
         if (y === añoActual) opt.selected = true;
         selectAño.appendChild(opt);
       }
+
+      document.getElementById("movFecha").value = obtenerFechaHoyISO();
     }
 
     function switchTab(tab) {
@@ -830,6 +935,321 @@
       }
     }
 
+    function obtenerMovimientos() {
+      try {
+        const raw = localStorage.getItem(MOVIMIENTOS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function guardarMovimientos(lista) {
+      localStorage.setItem(MOVIMIENTOS_KEY, JSON.stringify(lista));
+    }
+
+    function toggleFormMovimiento(tipo, fechaPredefinida = null) {
+      const panel = document.getElementById("panelMovimiento");
+      const btnIng = document.getElementById("btnAbrirIngreso");
+      const btnGas = document.getElementById("btnAbrirGasto");
+      const btnConfirm = document.getElementById("btnGuardarMovimiento");
+
+      if (tipoMovimientoActivo === tipo && panel.classList.contains("active") && !fechaPredefinida) {
+        panel.classList.remove("active");
+        btnIng.classList.remove("open");
+        btnGas.classList.remove("open");
+        tipoMovimientoActivo = null;
+        return;
+      }
+
+      tipoMovimientoActivo = tipo;
+      panel.classList.add("active");
+      btnIng.classList.toggle("open", tipo === "ingreso");
+      btnGas.classList.toggle("open", tipo === "gasto");
+
+      document.getElementById("movFecha").value = fechaPredefinida || obtenerFechaHoyISO();
+      document.getElementById("movMonto").value = "";
+
+      if (tipo === "ingreso") {
+        btnConfirm.className = "btn-confirm-ingreso";
+        btnConfirm.innerText = "GUARDAR INGRESO";
+      } else {
+        btnConfirm.className = "btn-confirm-gasto";
+        btnConfirm.innerText = "GUARDAR GASTO";
+      }
+      document.getElementById("movMonto").focus();
+    }
+
+    function guardarMovimiento() {
+      if (!tipoMovimientoActivo) return;
+      const fecha = document.getElementById("movFecha").value;
+      const monto = parseInt(document.getElementById("movMonto").value, 10);
+      const cuenta = document.getElementById("movCuenta").value || "Efectivo";
+
+      if (!fecha) {
+        alert("Selecciona una fecha válida.");
+        return;
+      }
+      if (!monto || monto <= 0) {
+        alert("Ingresa un monto mayor a 0.");
+        return;
+      }
+
+      const lista = obtenerMovimientos();
+      lista.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        tipo: tipoMovimientoActivo,
+        fecha,
+        monto,
+        cuenta
+      });
+      guardarMovimientos(lista);
+
+      const partes = fecha.split("-");
+      if (partes.length === 3) {
+        document.getElementById("selectAño").value = String(parseInt(partes[0], 10));
+        document.getElementById("selectMes").value = String(parseInt(partes[1], 10) - 1);
+      }
+
+      document.getElementById("movMonto").value = "";
+      renderTodo();
+    }
+
+    function eliminarMovimiento(id) {
+      const lista = obtenerMovimientos().filter(m => m.id !== id);
+      guardarMovimientos(lista);
+      renderTodo();
+    }
+
+    function toggleTablaDetalle() {
+      const wrapper = document.getElementById('tablaWrapper');
+      const btn = document.getElementById('btnToggleDetalle');
+      if (wrapper.style.display === 'block') {
+        wrapper.style.display = 'none';
+        btn.innerText = '📊 VER REGISTRO DETALLE';
+      } else {
+        wrapper.style.display = 'block';
+        btn.innerText = '🙈 OCULTAR REGISTRO DETALLE';
+      }
+    }
+
+    function toggleTablaCalendario() {
+      const wrapper = document.getElementById('tablaCalWrapper');
+      const btn = document.getElementById('btnToggleCalDetalle');
+      if (wrapper.style.display === 'block') {
+        wrapper.style.display = 'none';
+        btn.innerText = '📊 VER GASTOS DEL MES';
+      } else {
+        wrapper.style.display = 'block';
+        btn.innerText = '🙈 OCULTAR GASTOS DEL MES';
+      }
+    }
+
+    function format(n) { return n.toLocaleString("es-CO"); }
+    function formatK(n) { if (n === 0) return ""; return `${Math.round(n / 1000)}k`; }
+
+    function parseFechaISO(fechaStr) {
+      if (!fechaStr) return null;
+      const partes = String(fechaStr).trim().split("-");
+      if (partes.length !== 3) return null;
+      return new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, parseInt(partes[2], 10));
+    }
+
+    function renderTodo() {
+      renderBalance();
+      renderCalendario();
+      renderPresupuestoManual();
+    }
+
+    function renderBalance() {
+      const mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
+      const añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
+      const movimientos = obtenerMovimientos();
+
+      const cuentasRaw = { "Bancolombia": 0, "Nequi": 0, "Efectivo": 0 };
+      const movMes = [];
+
+      movimientos.forEach(m => {
+        const fecha = parseFechaISO(m.fecha);
+        if (!fecha || fecha.getMonth() !== mesFiltro || fecha.getFullYear() !== añoFiltro) return;
+        movMes.push(m);
+
+        const cuenta = cuentasRaw.hasOwnProperty(m.cuenta) ? m.cuenta : "Efectivo";
+        const monto = Number(m.monto) || 0;
+        if (m.tipo === "ingreso") cuentasRaw[cuenta] += monto;
+        if (m.tipo === "gasto") cuentasRaw[cuenta] -= monto;
+      });
+
+      const balanceNum = Object.values(cuentasRaw).reduce((a, b) => a + b, 0);
+      const balEl = document.getElementById('balTotalNum');
+      balEl.innerText = `$${format(balanceNum)}`;
+      balEl.style.color = balanceNum >= 0 ? "#00FF88" : "#FF3366";
+      document.getElementById('balTotalCuentas').innerText = `${movMes.length} MOVIMIENTOS EN EL MES`;
+
+      const cuentasConfig = [
+        { nombre: "Bancolombia", tipo: "Cuenta de ahorros", val: cuentasRaw["Bancolombia"] || 0, inicial: "BC", bg: "#FDDA24", color: "#000" },
+        { nombre: "Nequi", tipo: "Cartera digital", val: cuentasRaw["Nequi"] || 0, inicial: "NQ", bg: "#E00075", color: "#FFF" },
+        { nombre: "Efectivo", tipo: "Físico", val: cuentasRaw["Efectivo"] || 0, inicial: "EF", bg: "#00C853", color: "#FFF" }
+      ];
+
+      const cContainer = document.getElementById('cuentasContainer');
+      cContainer.innerHTML = cuentasConfig.map(c => {
+        const pct = balanceNum > 0 ? ((c.val / balanceNum) * 100).toFixed(0) + "%" : "0%";
+        return `
+          <div class="row-item">
+            <div class="row-left">
+              <div class="badge" style="background:${c.bg}; color:${c.color};">${c.inicial}</div>
+              <div class="row-info">
+                <h4>${c.nombre.toUpperCase()}</h4>
+                <span>${c.tipo.toUpperCase()}</span>
+              </div>
+            </div>
+            <div class="row-right">
+              <div class="val">$${format(c.val)}</div>
+              <div class="sub">${pct}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const tabla = document.getElementById('tablaDetalleContent');
+      const ordenados = [...movMes].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+      if (ordenados.length === 0) {
+        tabla.innerHTML = "<tr><td style='padding:12px; text-align:center; color:var(--text-sub);'>No hay movimientos en este mes.</td></tr>";
+      } else {
+        const rowsHtml = ordenados.map(m => {
+          const esIngreso = m.tipo === "ingreso";
+          const color = esIngreso ? "var(--accent-green)" : "var(--accent-red)";
+          const signo = esIngreso ? "+" : "-";
+          return `
+            <tr>
+              <td>${m.fecha}</td>
+              <td style="color:${color}; font-weight:800;">${esIngreso ? "Ingreso" : "Gasto"}</td>
+              <td>${m.cuenta}</td>
+              <td style="color:${color}; font-weight:800;">${signo}$${format(Number(m.monto) || 0)}</td>
+              <td><button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button></td>
+            </tr>
+          `;
+        }).join("");
+        tabla.innerHTML = `
+          <thead><tr><th>FECHA</th><th>TIPO</th><th>CUENTA</th><th>MONTO</th><th></th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        `;
+      }
+    }
+
+    function renderCalendario() {
+      const mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
+      const añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
+      const movimientos = obtenerMovimientos();
+
+      const ahora = new Date();
+      const esMesActual = (ahora.getMonth() === mesFiltro && ahora.getFullYear() === añoFiltro);
+
+      const primerDiaMes = new Date(añoFiltro, mesFiltro, 1);
+      const ultimoDiaMes = new Date(añoFiltro, mesFiltro + 1, 0);
+      const totalDiasMes = ultimoDiaMes.getDate();
+      const nombreMes = MESES_NOMBRES[mesFiltro].toUpperCase();
+
+      document.getElementById('mesTituloCalendario').innerText = `CALENDARIO • ${nombreMes} ${añoFiltro}`;
+
+      const gastosPorDia = {};
+      for (let d = 1; d <= totalDiasMes; d++) gastosPorDia[d] = 0;
+
+      const gastosMes = [];
+      movimientos.forEach(m => {
+        if (m.tipo !== "gasto") return;
+        const fecha = parseFechaISO(m.fecha);
+        if (!fecha || fecha.getMonth() !== mesFiltro || fecha.getFullYear() !== añoFiltro) return;
+        gastosMes.push(m);
+        const dia = fecha.getDate();
+        gastosPorDia[dia] = (gastosPorDia[dia] || 0) + (Number(m.monto) || 0);
+      });
+
+      let sumaTotalGastosMes = 0;
+      let diasConGastoCount = 0;
+      let maxGastoValor = -1;
+      let diaMaxGasto = null;
+
+      for (let d = 1; d <= totalDiasMes; d++) {
+        const g = gastosPorDia[d];
+        if (g > 0) {
+          sumaTotalGastosMes += g;
+          diasConGastoCount++;
+          if (g > maxGastoValor) {
+            maxGastoValor = g;
+            diaMaxGasto = d;
+          }
+        }
+      }
+
+      const promedioDiario = diasConGastoCount > 0 ? Math.round(sumaTotalGastosMes / diasConGastoCount) : 0;
+      document.getElementById('calTotalGastos').innerText = `$${format(sumaTotalGastosMes)}`;
+      document.getElementById('calPromedioDiario').innerText = `$${format(promedioDiario)}`;
+
+      const diaSemanaInicio = primerDiaMes.getDay();
+      const offsetInicio = diaSemanaInicio === 0 ? 6 : diaSemanaInicio - 1;
+      const calGrid = document.getElementById('calendarGrid');
+
+      let html = `
+        <div class="cal-day-header">L</div><div class="cal-day-header">M</div><div class="cal-day-header">M</div>
+        <div class="cal-day-header">J</div><div class="cal-day-header">V</div><div class="cal-day-header">S</div><div class="cal-day-header">D</div>
+      `;
+
+      for (let i = 0; i < offsetInicio; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let dia = 1; dia <= totalDiasMes; dia++) {
+        const gastoDia = gastosPorDia[dia] || 0;
+        const esHoy = esMesActual && (dia === ahora.getDate());
+        const esMaximo = (dia === diaMaxGasto && maxGastoValor > 0);
+        const fechaISO = `${añoFiltro}-${String(mesFiltro + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+
+        let clase = "cal-cell";
+        if (esMaximo) clase += " max-expense";
+        else if (gastoDia > 0) clase += " has-expense";
+        if (esHoy) clase += " today";
+
+        const badgeMaxHtml = esMaximo ? `<div class="max-badge-tag">🔥 MÁS GASTO</div>` : "";
+
+        html += `
+          <div class="${clase}" onclick="registrarGastoDesdeCalendario('${fechaISO}')">
+            ${badgeMaxHtml}
+            <span class="cal-day-num" style="color:${esHoy ? '#00FF88' : '#FFF'}">${dia}</span>
+            <span class="cal-day-amount">${formatK(gastoDia)}</span>
+          </div>
+        `;
+      }
+      calGrid.innerHTML = html;
+
+      const tablaCal = document.getElementById('tablaCalContent');
+      const gastosOrdenados = [...gastosMes].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+      if (gastosOrdenados.length === 0) {
+        tablaCal.innerHTML = "<tr><td style='padding:12px; text-align:center; color:var(--text-sub);'>No hay gastos registrados en este mes.</td></tr>";
+      } else {
+        const rowsHtml = gastosOrdenados.map(m => `
+          <tr>
+            <td>${m.fecha}</td>
+            <td>${m.cuenta}</td>
+            <td style="color:var(--accent-red); font-weight:800;">-$${format(Number(m.monto) || 0)}</td>
+            <td><button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button></td>
+          </tr>
+        `).join("");
+        tablaCal.innerHTML = `
+          <thead><tr><th>FECHA</th><th>CUENTA</th><th>GASTO</th><th></th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        `;
+      }
+    }
+
+    function registrarGastoDesdeCalendario(fechaISO) {
+      switchTab('balance');
+      toggleFormMovimiento('gasto', fechaISO);
+    }
+
+    /* ================= PRESUPUESTO (SIN CAMBIOS) ================= */
     function getRegistrosKey() {
       const mesFiltro = document.getElementById("selectMes").value;
       const añoFiltro = document.getElementById("selectAño").value;
@@ -838,7 +1258,7 @@
 
     function obtenerRegistrosMes() {
       const key = getRegistrosKey();
-      let raw = localStorage.getItem(key);
+      const raw = localStorage.getItem(key);
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
@@ -846,27 +1266,6 @@
         } catch (_) {
           return [];
         }
-      }
-
-      // Migración suave desde la versión anterior de valores fijos si existía
-      const mesFiltro = document.getElementById("selectMes").value;
-      const añoFiltro = document.getElementById("selectAño").value;
-      const legacyRaw = localStorage.getItem(`presupuesto_manual_${añoFiltro}_${mesFiltro}`);
-      if (legacyRaw) {
-        try {
-          const legacy = JSON.parse(legacyRaw);
-          const migrados = [];
-          if (Number(legacy.mercado) > 0) {
-            migrados.push({ id: "mig_m", categoria: "mercado", monto: Number(legacy.mercado) });
-          }
-          if (Number(legacy.gasolina) > 0) {
-            migrados.push({ id: "mig_g", categoria: "gasolina", monto: Number(legacy.gasolina) });
-          }
-          if (migrados.length > 0) {
-            localStorage.setItem(key, JSON.stringify(migrados));
-            return migrados;
-          }
-        } catch (_) {}
       }
       return [];
     }
@@ -994,264 +1393,9 @@
       }).join("");
     }
 
-    function toggleTablaDetalle() {
-      const wrapper = document.getElementById('tablaWrapper');
-      const btn = document.querySelector('#balanceView .btn-toggle-tabla');
-      if (wrapper.style.display === 'block') {
-        wrapper.style.display = 'none';
-        btn.innerText = '📊 VER REGISTRO DETALLE';
-      } else {
-        wrapper.style.display = 'block';
-        btn.innerText = '🙈 OCULTAR REGISTRO DETALLE';
-      }
-    }
-
-    function parseCSV(text) {
-      let lines = text.split("\n");
-      let result = [];
-      let headers = parseCSVLine(lines[0]);
-      for (let i = 1; i < lines.length; i++) {
-        if (!lines[i].trim()) continue;
-        let currentline = parseCSVLine(lines[i]);
-        let obj = {};
-        for (let j = 0; j < headers.length; j++) {
-          let headerKey = headers[j].trim();
-          obj[headerKey] = currentline[j] ? currentline[j].trim() : "";
-        }
-        result.push(obj);
-      }
-      return result;
-    }
-
-    function parseCSVLine(text) {
-      let re_value = /(?!\s*$)\s*(?:'([^'\\]*(?:\\[\S\s][^'\\]*)*)'|"([^"\\]*(?:\\[\S\s][^"\\]*)*)"|([^,'\s\\]*(?:\s+[^,'\s\\]+)*))\s*(?:,\s*|$)/g;
-      let a = [];
-      text.replace(re_value, function(m0, m1, m2, m3) {
-        if (m1 !== undefined) a.push(m1.replace(/\\'/g, "'"));
-        else if (m2 !== undefined) a.push(m2.replace(/\\"/g, '"'));
-        else if (m3 !== undefined) a.push(m3);
-        return "";
-      });
-      return a;
-    }
-
-    function limpiarMonto(valor) {
-      if (valor === null || valor === undefined) return 0;
-      let str = String(valor);
-      let esNegativo = str.includes("-");
-      let soloNumeros = str.replace(/\D/g, "");
-      if (!soloNumeros) return 0;
-      let numero = parseInt(soloNumeros, 10);
-      return esNegativo ? -numero : numero;
-    }
-
-    function format(n) { return n.toLocaleString("es-CO"); }
-    function formatK(n) { if (n === 0) return ""; return `${Math.round(n / 1000)}k`; }
-
-    function parseFecha(fechaStr) {
-      if (!fechaStr) return null;
-      let partes = String(fechaStr).trim().split(/[\/\-]/);
-      if (partes.length === 3) {
-        if (partes[0].length === 4) {
-          return new Date(parseInt(partes[0]), parseInt(partes[1]) - 1, parseInt(partes[2]));
-        } else {
-          return new Date(parseInt(partes[2]), parseInt(partes[1]) - 1, parseInt(partes[0]));
-        }
-      }
-      return null;
-    }
-
-    async function cargarDatos() {
-      document.getElementById('loadingView').style.display = 'block';
-      try {
-        let timeStamp = new Date().getTime();
-        let urlDetalle = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameDetalle)}&t=${timeStamp}`;
-        
-        let resDetalle = await fetch(urlDetalle);
-        if (!resDetalle.ok) throw new Error("Error al descargar la hoja.");
-
-        let textDetalle = await resDetalle.text();
-        dataDetalle = parseCSV(textDetalle);
-
-        document.getElementById('loadingView').style.display = 'none';
-        renderTodo();
-      } catch (e) {
-        console.error(e);
-        document.getElementById('loadingView').innerHTML = `⚠️ Error cargando Google Sheets.<br><span style="font-size:10px; color:#FF3366;">${e.message}</span>`;
-      }
-    }
-
-    function renderTodo() {
-      renderBalance();
-      renderTablaDetalle();
-      renderCalendario();
-      renderPresupuestoManual();
-    }
-
-    function renderBalance() {
-      let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
-      let añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
-
-      let cuentasRaw = { "Bancolombia": 0, "Nequi": 0, "Efectivo": 0 };
-      if (Array.isArray(dataDetalle)) {
-        dataDetalle.forEach(row => {
-          let fecha = parseFecha(row.Fecha || row.date || row.dia);
-          if (!fecha || fecha.getMonth() !== mesFiltro || fecha.getFullYear() !== añoFiltro) return;
-
-          let tipo = (row.Tipo || row.tipo || row.TIPO || "").toLowerCase().trim();
-          let monto = limpiarMonto(row.Monto || row.monto || row.MONTO || "0");
-          let cuenta = row.Cuenta || row.cuenta || row.CUENTA || "Efectivo";
-          if (!cuentasRaw.hasOwnProperty(cuenta)) cuentasRaw[cuenta] = 0;
-          if (tipo === "ingreso") cuentasRaw[cuenta] += monto;
-          if (tipo === "gasto" || tipo === "ahorro") cuentasRaw[cuenta] -= monto;
-        });
-      }
-
-      let balanceNum = Object.values(cuentasRaw).reduce((a, b) => a + b, 0);
-      document.getElementById('balTotalNum').innerText = `$${format(balanceNum)}`;
-      document.getElementById('balTotalNum').style.color = balanceNum >= 0 ? "#00FF88" : "#FF3366";
-      document.getElementById('balTotalCuentas').innerText = `${Object.keys(cuentasRaw).length} CUENTAS ACTIVAS`;
-
-      let cuentasConfig = [
-        { nombre: "Bancolombia", tipo: "Cuenta de ahorros", val: cuentasRaw["Bancolombia"] || 0, inicial: "BC", bg: "#FDDA24", color: "#000" },
-        { nombre: "Nequi", tipo: "Cartera digital", val: cuentasRaw["Nequi"] || 0, inicial: "NQ", bg: "#E00075", color: "#FFF" },
-        { nombre: "Efectivo", tipo: "Físico", val: cuentasRaw["Efectivo"] || 0, inicial: "EF", bg: "#00C853", color: "#FFF" }
-      ];
-
-      let cContainer = document.getElementById('cuentasContainer');
-      cContainer.innerHTML = "";
-      cuentasConfig.forEach(c => {
-        let pct = balanceNum > 0 ? ((c.val / balanceNum) * 100).toFixed(0) + "%" : "0%";
-        cContainer.innerHTML += `
-          <div class="row-item">
-            <div class="row-left">
-              <div class="badge" style="background:${c.bg}; color:${c.color};">${c.inicial}</div>
-              <div class="row-info">
-                <h4>${c.nombre.toUpperCase()}</h4>
-                <span>${c.tipo.toUpperCase()}</span>
-              </div>
-            </div>
-            <div class="row-right">
-              <div class="val">$${format(c.val)}</div>
-              <div class="sub">${pct}</div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function renderTablaDetalle() {
-      const tabla = document.getElementById('tablaDetalleContent');
-      if (!Array.isArray(dataDetalle) || dataDetalle.length === 0) {
-        tabla.innerHTML = "<tr><td style='padding:12px; text-align:center;'>No hay registros disponibles.</td></tr>";
-        return;
-      }
-
-      let cols = Object.keys(dataDetalle[0]);
-      let htmlHead = "<thead><tr>" + cols.map(c => `<th>${c.toUpperCase()}</th>`).join('') + "</tr></thead>";
-      
-      let htmlBody = "<tbody>";
-      dataDetalle.forEach(row => {
-        htmlBody += "<tr>" + cols.map(c => `<td>${row[c] || ''}</td>`).join('') + "</tr>";
-      });
-      htmlBody += "</tbody>";
-
-      tabla.innerHTML = htmlHead + htmlBody;
-    }
-
-    function renderCalendario() {
-      let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
-      let añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
-
-      let ahora = new Date();
-      let esMesActual = (ahora.getMonth() === mesFiltro && ahora.getFullYear() === añoFiltro);
-
-      let primerDiaMes = new Date(añoFiltro, mesFiltro, 1);
-      let ultimoDiaMes = new Date(añoFiltro, mesFiltro + 1, 0);
-      let totalDiasMes = ultimoDiaMes.getDate();
-      let nombreMes = MESES_NOMBRES[mesFiltro].toUpperCase();
-
-      document.getElementById('mesTituloCalendario').innerText = `CALENDARIO • ${nombreMes} ${añoFiltro}`;
-
-      let gastosPorDia = {};
-      for (let d = 1; d <= totalDiasMes; d++) gastosPorDia[d] = 0;
-
-      let sumaTotalGastosMes = 0;
-      let diasConGastoCount = 0;
-      let maxGastoValor = -1;
-      let diaMaxGasto = null;
-
-      if (Array.isArray(dataDetalle)) {
-        dataDetalle.forEach(row => {
-          let tipo = (row.Tipo || row.tipo || "").toLowerCase().trim();
-          if (tipo !== "gasto") return;
-          let fecha = parseFecha(row.Fecha || row.date || row.dia);
-          if (!fecha || fecha.getMonth() !== mesFiltro || fecha.getFullYear() !== añoFiltro) return;
-          let diaGasto = fecha.getDate();
-          let monto = limpiarMonto(row.Monto || row.monto || "0");
-          gastosPorDia[diaGasto] = (gastosPorDia[diaGasto] || 0) + monto;
-        });
-      }
-
-      for (let d = 1; d <= totalDiasMes; d++) {
-        let g = gastosPorDia[d];
-        if (g > 0) {
-          sumaTotalGastosMes += g;
-          diasConGastoCount++;
-          if (g > maxGastoValor) {
-            maxGastoValor = g;
-            diaMaxGasto = d;
-          }
-        }
-      }
-
-      let promedioDiario = diasConGastoCount > 0 ? Math.round(sumaTotalGastosMes / diasConGastoCount) : 0;
-
-      document.getElementById('calTotalGastos').innerText = `$${format(sumaTotalGastosMes)}`;
-      document.getElementById('calPromedioDiario').innerText = `$${format(promedioDiario)}`;
-
-      let diaSemanaInicio = primerDiaMes.getDay();
-      let offsetInicio = diaSemanaInicio === 0 ? 6 : diaSemanaInicio - 1;
-      let calGrid = document.getElementById('calendarGrid');
-      
-      let html = `
-        <div class="cal-day-header">L</div><div class="cal-day-header">M</div><div class="cal-day-header">M</div>
-        <div class="cal-day-header">J</div><div class="cal-day-header">V</div><div class="cal-day-header">S</div><div class="cal-day-header">D</div>
-      `;
-
-      for (let i = 0; i < offsetInicio; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
-
-      for (let dia = 1; dia <= totalDiasMes; dia++) {
-        let gastoDia = gastosPorDia[dia] || 0;
-        let esHoy = esMesActual && (dia === ahora.getDate());
-        let esMaximo = (dia === diaMaxGasto && maxGastoValor > 0);
-
-        let clase = "cal-cell";
-        if (esMaximo) {
-          clase += " max-expense";
-        } else if (gastoDia > 0) {
-          clase += " has-expense";
-        }
-        if (esHoy) clase += " today";
-
-        let badgeMaxHtml = esMaximo ? `<div class="max-badge-tag">🔥 MÁS GASTO</div>` : "";
-
-        html += `
-          <div class="${clase}">
-            ${badgeMaxHtml}
-            <span class="cal-day-num" style="color:${esHoy ? '#00FF88' : '#FFF'}">${dia}</span>
-            <span class="cal-day-amount">${formatK(gastoDia)}</span>
-          </div>
-        `;
-      }
-      calGrid.innerHTML = html;
-    }
-
     // Inicialización
     inicializarFiltros();
-    cargarDatos();
+    renderTodo();
   </script>
 </body>
 </html>
