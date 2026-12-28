@@ -195,6 +195,53 @@
       font-weight: 600;
     }
 
+    /* ESTILOS NUEVA PESTAÑA PRESUPUESTO MANUAL */
+    .manual-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .manual-input-wrap {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 10px;
+      width: 145px;
+    }
+    .manual-input-wrap span {
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .manual-input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      width: 100%;
+      outline: none;
+      text-align: right;
+    }
+    .manual-progress-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .manual-progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
     /* ESTILOS NUBANK (OCULTOS TEMPORALMENTE) */
     .nubank-sub-grid {
       display: grid;
@@ -483,6 +530,7 @@
     <div class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('balance')">Balance</button>
       <button class="tab-btn" onclick="switchTab('calendario')">Calendario</button>
+      <button class="tab-btn" onclick="switchTab('presupuesto')">Presupuesto</button>
       <!-- PESTAÑA NUBANK OCULTA: Quita style="display: none;" para volver a mostrarla -->
       <button class="tab-btn" onclick="switchTab('nubank')" style="display: none;">Nubank</button>
     </div>
@@ -530,6 +578,74 @@
       </div>
     </div>
 
+    <!-- NUEVA PESTAÑA: PRESUPUESTO MANUAL (MERCADO Y GASOLINA) -->
+    <div id="presupuestoView" class="view-section">
+      <div class="section-block">
+        <div class="section-title" id="tituloPresupuesto">PRESUPUESTO MANUAL</div>
+
+        <!-- MERCADO -->
+        <div class="card">
+          <div class="manual-input-row">
+            <div>
+              <div style="font-size:12px; font-weight:800;">🛒 MERCADO</div>
+              <div style="font-size:10px; color:var(--text-sub);">Límite: $1.000.000</div>
+            </div>
+            <div class="manual-input-wrap">
+              <span>$</span>
+              <input type="number" id="inputMercado" class="manual-input" placeholder="0" min="0" inputmode="numeric" oninput="actualizarPresupuestoManual()">
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span id="mercadoEstado" style="font-size:10px; font-weight:700; color:var(--accent-green);">Quedan: $1.000.000</span>
+            <span id="mercadoPct" style="font-size:10px; font-weight:700; color:var(--text-sub);">0%</span>
+          </div>
+          <div class="manual-progress-bg">
+            <div id="mercadoBar" class="manual-progress-fill" style="width: 0%; background: var(--accent-green);"></div>
+          </div>
+          <div id="mercadoBadge"></div>
+        </div>
+
+        <!-- GASOLINA -->
+        <div class="card">
+          <div class="manual-input-row">
+            <div>
+              <div style="font-size:12px; font-weight:800;">⛽ GASOLINA</div>
+              <div style="font-size:10px; color:var(--text-sub);">Límite: $120.000</div>
+            </div>
+            <div class="manual-input-wrap">
+              <span>$</span>
+              <input type="number" id="inputGasolina" class="manual-input" placeholder="0" min="0" inputmode="numeric" oninput="actualizarPresupuestoManual()">
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span id="gasolinaEstado" style="font-size:10px; font-weight:700; color:var(--accent-green);">Quedan: $120.000</span>
+            <span id="gasolinaPct" style="font-size:10px; font-weight:700; color:var(--text-sub);">0%</span>
+          </div>
+          <div class="manual-progress-bg">
+            <div id="gasolinaBar" class="manual-progress-fill" style="width: 0%; background: var(--accent-green);"></div>
+          </div>
+          <div id="gasolinaBadge"></div>
+        </div>
+
+        <!-- TOTAL COMBINADO -->
+        <div class="total-card" style="text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <div class="total-title">Total Gastado</div>
+            <div class="total-sub">Límite: $1.120.000</div>
+          </div>
+          <div class="total-amount" id="presupuestoTotalNum" style="font-size:24px; color:var(--accent-green);">$0</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+            <span id="totalEstado" style="font-size:10.5px; font-weight:700; color:var(--accent-green);">Disponible: $1.120.000</span>
+            <span id="totalPct" style="font-size:10.5px; font-weight:700; color:var(--text-sub);">0%</span>
+          </div>
+          <div class="manual-progress-bg" style="height:10px; margin-top:8px;">
+            <div id="totalBar" class="manual-progress-fill" style="width: 0%; background: var(--accent-blue);"></div>
+          </div>
+          <div id="totalBadge" style="margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- VISTA NUBANK OCULTA: Se mantiene intacta en el DOM -->
     <div id="nubankView" class="view-section" style="display: none !important;">
       <div class="section-block">
@@ -570,6 +686,11 @@
 
     let dataDetalle = [];
     // let dataNubank = []; // Oculto temporalmente
+
+    // LÍMITES PRESUPUESTO MANUAL
+    const LIMITE_MERCADO = 1000000;
+    const LIMITE_GASOLINA = 120000;
+    const LIMITE_TOTAL_MANUAL = LIMITE_MERCADO + LIMITE_GASOLINA;
 
     // const LIMITE_TOTAL_NUBANK = 2800000; // Oculto temporalmente
 
@@ -615,13 +736,99 @@
       } else if (tab === 'calendario') {
         document.querySelectorAll('.tab-btn')[1].classList.add('active');
         document.getElementById('calendarioView').classList.add('active');
-      } 
+      } else if (tab === 'presupuesto') {
+        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.getElementById('presupuestoView').classList.add('active');
+        cargarPresupuestoManual();
+      }
       /* LÓGICA PESTAÑA NUBANK OCULTA
       else if (tab === 'nubank') {
-        document.querySelectorAll('.tab-btn')[2].classList.add('active');
+        document.querySelectorAll('.tab-btn')[3].classList.add('active');
         document.getElementById('nubankView').classList.add('active');
       }
       */
+    }
+
+    function getPresupuestoKey() {
+      let mesFiltro = document.getElementById("selectMes").value;
+      let añoFiltro = document.getElementById("selectAño").value;
+      return `presupuesto_manual_${añoFiltro}_${mesFiltro}`;
+    }
+
+    function cargarPresupuestoManual() {
+      let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
+      let añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
+      document.getElementById('tituloPresupuesto').innerText = `PRESUPUESTO • ${MESES_NOMBRES[mesFiltro].toUpperCase()} ${añoFiltro}`;
+
+      let guardado = localStorage.getItem(getPresupuestoKey());
+      let datos = guardado ? JSON.parse(guardado) : { mercado: "", gasolina: "" };
+
+      document.getElementById('inputMercado').value = datos.mercado !== "" ? datos.mercado : "";
+      document.getElementById('inputGasolina').value = datos.gasolina !== "" ? datos.gasolina : "";
+
+      renderBarrasPresupuesto(
+        parseInt(datos.mercado, 10) || 0,
+        parseInt(datos.gasolina, 10) || 0
+      );
+    }
+
+    function actualizarPresupuestoManual() {
+      let rawMercado = document.getElementById('inputMercado').value;
+      let rawGasolina = document.getElementById('inputGasolina').value;
+
+      let mercado = Math.max(0, parseInt(rawMercado, 10) || 0);
+      let gasolina = Math.max(0, parseInt(rawGasolina, 10) || 0);
+
+      localStorage.setItem(getPresupuestoKey(), JSON.stringify({
+        mercado: rawMercado,
+        gasolina: rawGasolina
+      }));
+
+      renderBarrasPresupuesto(mercado, gasolina);
+    }
+
+    function renderBarraIndividual(gastado, limite, estadoId, pctId, barId, badgeId, colorBase) {
+      let pctReal = limite > 0 ? Math.round((gastado / limite) * 100) : 0;
+      let pctVisual = Math.min(pctReal, 100);
+      let falta = limite - gastado;
+
+      let estadoEl = document.getElementById(estadoId);
+      let pctEl = document.getElementById(pctId);
+      let barEl = document.getElementById(barId);
+      let badgeEl = document.getElementById(badgeId);
+
+      pctEl.innerText = `${pctReal}%`;
+      barEl.style.width = `${pctVisual}%`;
+
+      if (gastado > limite) {
+        let exceso = gastado - limite;
+        estadoEl.innerText = `Excedido: $${format(exceso)}`;
+        estadoEl.style.color = "var(--accent-red)";
+        barEl.style.background = "var(--accent-red)";
+        badgeEl.innerHTML = `<div class="excedido-badge">⚠️ EXCEDIDO EN $${format(exceso)}</div>`;
+      } else if (gastado === limite) {
+        estadoEl.innerText = `Límite alcanzado`;
+        estadoEl.style.color = "var(--accent-gold)";
+        barEl.style.background = "var(--accent-gold)";
+        badgeEl.innerHTML = `<div class="pagado-badge">✨ COMPLETADO</div>`;
+      } else {
+        estadoEl.innerText = `Quedan: $${format(falta)}`;
+        estadoEl.style.color = "var(--accent-green)";
+        barEl.style.background = colorBase;
+        badgeEl.innerHTML = "";
+      }
+    }
+
+    function renderBarrasPresupuesto(mercado, gasolina) {
+      renderBarraIndividual(mercado, LIMITE_MERCADO, 'mercadoEstado', 'mercadoPct', 'mercadoBar', 'mercadoBadge', 'var(--accent-green)');
+      renderBarraIndividual(gasolina, LIMITE_GASOLINA, 'gasolinaEstado', 'gasolinaPct', 'gasolinaBar', 'gasolinaBadge', 'var(--accent-green)');
+
+      let totalGastado = mercado + gasolina;
+      let totalEl = document.getElementById('presupuestoTotalNum');
+      totalEl.innerText = `$${format(totalGastado)}`;
+      totalEl.style.color = totalGastado > LIMITE_TOTAL_MANUAL ? "var(--accent-red)" : "var(--accent-green)";
+
+      renderBarraIndividual(totalGastado, LIMITE_TOTAL_MANUAL, 'totalEstado', 'totalPct', 'totalBar', 'totalBadge', 'var(--accent-blue)');
     }
 
     function toggleTablaDetalle() {
@@ -635,20 +842,6 @@
         btn.innerText = '🙈 OCULTAR REGISTRO DETALLE';
       }
     }
-
-    /* FUNCIÓN TABLA NUBANK OCULTA
-    function toggleTablaNubank() {
-      const wrapper = document.getElementById('tablaNubankWrapper');
-      const btn = document.querySelector('#nubankView .btn-toggle-tabla');
-      if (wrapper.style.display === 'block') {
-        wrapper.style.display = 'none';
-        btn.innerText = '📊 VER REGISTRO NUBANK';
-      } else {
-        wrapper.style.display = 'block';
-        btn.innerText = '🙈 OCULTAR REGISTRO NUBANK';
-      }
-    }
-    */
 
     function parseCSV(text) {
       let lines = text.split("\n");
@@ -712,25 +905,11 @@
         let timeStamp = new Date().getTime();
         let urlDetalle = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameDetalle)}&t=${timeStamp}`;
         
-        // Se omite la descarga de Nubank mientras esté oculto para mayor velocidad
         let resDetalle = await fetch(urlDetalle);
         if (!resDetalle.ok) throw new Error("Error al descargar la hoja.");
 
         let textDetalle = await resDetalle.text();
         dataDetalle = parseCSV(textDetalle);
-
-        /* CÓDIGO ORIGINAL DE CARGA CON NUBANK:
-        let urlNubank = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetNameNubank)}&t=${timeStamp}`;
-        let [resDetalle, resNubank] = await Promise.all([
-          fetch(urlDetalle),
-          fetch(urlNubank)
-        ]);
-        if (!resDetalle.ok || !resNubank.ok) throw new Error("Error al descargar las hojas.");
-        let textDetalle = await resDetalle.text();
-        let textNubank = await resNubank.text();
-        dataDetalle = parseCSV(textDetalle);
-        dataNubank = parseCSV(textNubank);
-        */
 
         document.getElementById('loadingView').style.display = 'none';
         renderTodo();
@@ -744,8 +923,7 @@
       renderBalance();
       renderTablaDetalle();
       renderCalendario();
-      // renderNubank();      // Oculto temporalmente
-      // renderTablaNubank(); // Oculto temporalmente
+      cargarPresupuestoManual();
     }
 
     function renderBalance() {
@@ -818,27 +996,6 @@
 
       tabla.innerHTML = htmlHead + htmlBody;
     }
-
-    /* RENDER TABLA NUBANK OCULTA
-    function renderTablaNubank() {
-      const tabla = document.getElementById('tablaNubankContent');
-      if (!Array.isArray(dataNubank) || dataNubank.length === 0) {
-        tabla.innerHTML = "<tr><td style='padding:12px; text-align:center;'>No hay registros disponibles.</td></tr>";
-        return;
-      }
-
-      let cols = Object.keys(dataNubank[0]);
-      let htmlHead = "<thead><tr>" + cols.map(c => `<th>${c.toUpperCase()}</th>`).join('') + "</tr></thead>";
-      
-      let htmlBody = "<tbody>";
-      dataNubank.forEach(row => {
-        htmlBody += "<tr>" + cols.map(c => `<td>${row[c] || ''}</td>`).join('') + "</tr>";
-      });
-      htmlBody += "</tbody>";
-
-      tabla.innerHTML = htmlHead + htmlBody;
-    }
-    */
 
     function renderCalendario() {
       let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
@@ -929,110 +1086,6 @@
       }
       calGrid.innerHTML = html;
     }
-
-    /* RENDER NUBANK OCULTO
-    function renderNubank() {
-      let mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
-      let añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
-
-      const sublimitesConfig = {
-        "Mercado": 1000000,
-        "Gasolina": 128000,
-        "Claro": 80000,
-        "Seguro Moto": 57000,
-        "Servicios": 50000,
-        "Levotiroxina": 45000,
-      };
-
-      let gastoTotal = 0;
-      let gastoAdicional = 0;
-      let gastosPorTipo = {};
-      Object.keys(sublimitesConfig).forEach(t => gastosPorTipo[t] = 0);
-
-      if (Array.isArray(dataNubank)) {
-        dataNubank.forEach(row => {
-          let fecha = parseFecha(row.Fecha || row.date || row.dia);
-          if (fecha && (fecha.getMonth() !== mesFiltro || fecha.getFullYear() !== añoFiltro)) return;
-
-          let monto = limpiarMonto(row.Monto ?? row.monto ?? row.MONTO ?? 0);
-          gastoTotal += monto;
-          let tipoRaw = row.Tipo ?? row.tipo ?? row.TIPO ?? "";
-          let tipoNorm = normalizarTexto(tipoRaw);
-
-          if (tipoNorm === "adicional") {
-            gastoAdicional += monto;
-          } else {
-            Object.keys(sublimitesConfig).forEach(cfg => {
-              if (normalizarTexto(cfg) === tipoNorm) {
-                gastosPorTipo[cfg] += monto;
-              }
-            });
-          }
-        });
-      }
-
-      let gastoConLimites = Object.values(gastosPorTipo).reduce((a, b) => a + b, 0);
-      let disponible = LIMITE_TOTAL_NUBANK - gastoTotal;
-
-      let dispEl = document.getElementById('nubankDisponible');
-      dispEl.innerText = `$${format(disponible)}`;
-      dispEl.style.color = disponible >= 0 ? "#00FF88" : "#FF3366";
-
-      document.getElementById('nubankUsadoLimites').innerText = `$${format(gastoConLimites)}`;
-      document.getElementById('nubankUsado').innerText = `$${format(gastoTotal)}`;
-      document.getElementById('nubankUsadoAdicional').innerText = `$${format(gastoAdicional)}`;
-
-      let subContainer = document.getElementById('sublimitesContainer');
-      subContainer.innerHTML = "";
-      Object.keys(sublimitesConfig).forEach(nombre => {
-        let limite = sublimitesConfig[nombre];
-        let gastado = gastosPorTipo[nombre] || 0;
-        let falta = limite - gastado;
-        
-        let estadoTxt = "";
-        let barraHtml = "";
-
-        if (gastado > limite) {
-          let exceso = gastado - limite;
-          estadoTxt = `<span style="font-size:9.5px; font-weight:700; color:var(--accent-red);">Excedido: $${format(exceso)}</span>`;
-          barraHtml = `
-            <div class="progress-bg">
-              <div class="progress-fill" style="width: 100%; background: var(--accent-red);"></div>
-            </div>
-            <div class="excedido-badge">⚠️ EXCEDIDO EN $${format(exceso)}</div>`;
-        } else if (falta === 0) {
-          estadoTxt = "";
-          barraHtml = `
-            <div class="progress-bg">
-              <div class="progress-fill" style="width: 100%; background: var(--accent-green);"></div>
-            </div>
-            <div class="pagado-badge">✨ COMPLETADO</div>`;
-        } else {
-          estadoTxt = `<span style="font-size:9.5px; font-weight:700; color:var(--accent-green);">Quedan: $${format(falta)}</span>`;
-          let pct = limite > 0 ? (gastado / limite) * 100 : 0;
-          barraHtml = `
-            <div class="progress-bg">
-              <div class="progress-fill" style="width: ${Math.min(pct, 100)}%; background: var(--accent-green);"></div>
-            </div>`;
-        }
-
-        subContainer.innerHTML += `
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:10.5px; font-weight:700;">${nombre.toUpperCase()}</div>
-                <div style="font-size:9px; color:var(--text-sub);">Límite: $${format(limite)} | Gastado: $${format(gastado)}</div>
-              </div>
-              <div style="text-align:right;">
-                ${estadoTxt}
-              </div>
-            </div>
-            ${barraHtml}
-          </div>
-        `;
-      });
-    }
-    */
 
     // Inicialización
     inicializarFiltros();
