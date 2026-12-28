@@ -263,27 +263,10 @@
       padding: 9px 12px;
       gap: 8px;
     }
-    .registro-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
     .registro-top {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .registro-sub {
-      font-size: 10px;
-      color: var(--text-sub);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     .registro-right {
       display: flex;
@@ -665,7 +648,7 @@
       </div>
     </div>
 
-    <!-- PESTAÑA PRESUPUESTO: REGISTROS ACUMULATIVOS -->
+    <!-- PESTAÑA PRESUPUESTO: SOLO CATEGORÍA Y MONTO -->
     <div id="presupuestoView" class="view-section">
       <div class="section-block">
         <div class="section-title" id="tituloPresupuesto">PRESUPUESTO MANUAL</div>
@@ -681,18 +664,8 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="regFecha">Fecha</label>
-              <input type="date" id="regFecha" class="field-input">
-            </div>
-          </div>
-          <div class="form-grid-2">
-            <div>
               <label class="field-label" for="regMonto">Monto ($)</label>
               <input type="number" id="regMonto" class="field-input" placeholder="Ej. 300000" min="1" inputmode="numeric">
-            </div>
-            <div>
-              <label class="field-label" for="regNota">Nota (opcional)</label>
-              <input type="text" id="regNota" class="field-input" placeholder="Ej. Éxito / Terpel">
             </div>
           </div>
           <button class="btn-guardar" onclick="agregarRegistroPresupuesto()">💾 GUARDAR GASTO</button>
@@ -838,19 +811,6 @@
         if (y === añoActual) opt.selected = true;
         selectAño.appendChild(opt);
       }
-
-      establecerFechaPorDefecto();
-    }
-
-    function establecerFechaPorDefecto() {
-      const mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
-      const añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
-      const hoy = new Date();
-      const dia = (hoy.getMonth() === mesFiltro && hoy.getFullYear() === añoFiltro)
-        ? String(hoy.getDate()).padStart(2, "0")
-        : "01";
-      const mesStr = String(mesFiltro + 1).padStart(2, "0");
-      document.getElementById("regFecha").value = `${añoFiltro}-${mesStr}-${dia}`;
     }
 
     function switchTab(tab) {
@@ -896,12 +856,11 @@
         try {
           const legacy = JSON.parse(legacyRaw);
           const migrados = [];
-          const fechaDef = document.getElementById("regFecha").value || `${añoFiltro}-${String(Number(mesFiltro)+1).padStart(2,"0")}-01`;
           if (Number(legacy.mercado) > 0) {
-            migrados.push({ id: "mig_m", categoria: "mercado", fecha: fechaDef, monto: Number(legacy.mercado), nota: "Saldo previo" });
+            migrados.push({ id: "mig_m", categoria: "mercado", monto: Number(legacy.mercado) });
           }
           if (Number(legacy.gasolina) > 0) {
-            migrados.push({ id: "mig_g", categoria: "gasolina", fecha: fechaDef, monto: Number(legacy.gasolina), nota: "Saldo previo" });
+            migrados.push({ id: "mig_g", categoria: "gasolina", monto: Number(legacy.gasolina) });
           }
           if (migrados.length > 0) {
             localStorage.setItem(key, JSON.stringify(migrados));
@@ -918,14 +877,8 @@
 
     function agregarRegistroPresupuesto() {
       const categoria = document.getElementById("regCategoria").value;
-      const fecha = document.getElementById("regFecha").value;
       const monto = parseInt(document.getElementById("regMonto").value, 10);
-      const nota = document.getElementById("regNota").value.trim();
 
-      if (!fecha) {
-        alert("Selecciona una fecha válida.");
-        return;
-      }
       if (!monto || monto <= 0) {
         alert("Ingresa un monto mayor a 0.");
         return;
@@ -935,14 +888,11 @@
       registros.push({
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         categoria,
-        fecha,
-        monto,
-        nota
+        monto
       });
 
       guardarRegistrosMes(registros);
       document.getElementById("regMonto").value = "";
-      document.getElementById("regNota").value = "";
       renderPresupuestoManual();
     }
 
@@ -1021,7 +971,7 @@
 
       const filtrados = registros
         .filter(r => filtroRegistrosActual === "todos" || r.categoria === filtroRegistrosActual)
-        .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+        .reverse();
 
       const listaEl = document.getElementById("listaRegistrosPresupuesto");
       if (filtrados.length === 0) {
@@ -1032,16 +982,9 @@
       listaEl.innerHTML = filtrados.map(r => {
         const esMercado = r.categoria === "mercado";
         const etiqueta = esMercado ? "🛒 Mercado" : "⛽ Gasolina";
-        const notaHtml = r.nota ? `<span class="registro-sub">${escapeHtml(r.nota)}</span>` : "";
         return `
           <div class="registro-item">
-            <div class="registro-meta">
-              <div class="registro-top">
-                <span>${etiqueta}</span>
-                <span style="font-size:10px; color:var(--text-sub);">${escapeHtml(r.fecha || "")}</span>
-              </div>
-              ${notaHtml}
-            </div>
+            <div class="registro-top">${etiqueta}</div>
             <div class="registro-right">
               <span class="registro-monto">$${format(Number(r.monto) || 0)}</span>
               <button class="btn-eliminar" onclick="eliminarRegistroPresupuesto('${r.id}')" title="Eliminar">✕</button>
@@ -1049,14 +992,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function toggleTablaDetalle() {
@@ -1147,7 +1082,6 @@
     }
 
     function renderTodo() {
-      establecerFechaPorDefecto();
       renderBalance();
       renderTablaDetalle();
       renderCalendario();
