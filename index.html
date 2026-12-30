@@ -59,18 +59,8 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
 
-    .header-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--text-main);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .header-title { font-size: 15px; font-weight: 800; letter-spacing: 0.5px; color: var(--text-main); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
 
     .filter-select {
       background: rgba(255, 255, 255, 0.08);
@@ -83,11 +73,7 @@
       outline: none;
       cursor: pointer;
     }
-
-    .filter-select option {
-      background: #0B1325;
-      color: var(--text-main);
-    }
+    .filter-select option { background: #0B1325; color: var(--text-main); }
 
     .refresh-btn {
       background: rgba(0, 255, 136, 0.12);
@@ -122,22 +108,14 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .tab-btn.active {
       background: rgba(255, 255, 255, 0.15);
       color: var(--text-main);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .view-section {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .view-section.active {
-      display: flex;
-    }
+    .view-section { display: none; flex-direction: column; gap: 16px; }
+    .view-section.active { display: flex; }
 
     .section-block {
       background: rgba(255, 255, 255, 0.03);
@@ -182,23 +160,9 @@
       padding: 16px;
       text-align: center;
     }
-    .total-title {
-      font-size: 11px;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-    .total-amount {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 4px 0;
-    }
-    .total-sub {
-      font-size: 10px;
-      color: var(--text-sub);
-      font-weight: 600;
-    }
+    .total-title { font-size: 11px; color: var(--text-sub); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+    .total-amount { font-size: 28px; font-weight: 800; margin: 4px 0; }
+    .total-sub { font-size: 10px; color: var(--text-sub); font-weight: 600; }
 
     .summary-strip {
       display: flex;
@@ -211,184 +175,44 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .summary-strip .lbl {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .summary-strip .val {
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .summary-strip .lbl { font-size: 11px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.6px; }
+    .summary-strip .val { font-size: 15px; font-weight: 800; }
 
-    .action-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 2px;
-    }
-    .btn-ingreso {
-      background: rgba(0, 255, 136, 0.16);
-      border: 1px solid rgba(0, 255, 136, 0.55);
-      color: var(--accent-green);
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .action-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 2px; }
+    .btn-ingreso { background: rgba(0, 255, 136, 0.16); border: 1px solid rgba(0, 255, 136, 0.55); color: var(--accent-green); padding: 11px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-ingreso.open { background: rgba(0, 255, 136, 0.28); }
-    .btn-gasto {
-      background: rgba(255, 51, 102, 0.16);
-      border: 1px solid rgba(255, 51, 102, 0.55);
-      color: var(--accent-red);
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn-gasto { background: rgba(255, 51, 102, 0.16); border: 1px solid rgba(255, 51, 102, 0.55); color: var(--accent-red); padding: 11px; border-radius: 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-gasto.open { background: rgba(255, 51, 102, 0.28); }
 
-    .mov-form-panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 14px;
-    }
+    .mov-form-panel { display: none; flex-direction: column; gap: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; }
     .mov-form-panel.active { display: flex; }
 
-    .btn-confirm-ingreso {
-      width: 100%;
-      background: rgba(0, 255, 136, 0.22);
-      border: 1px solid rgba(0, 255, 136, 0.6);
-      color: var(--accent-green);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-confirm-gasto {
-      width: 100%;
-      background: rgba(255, 51, 102, 0.22);
-      border: 1px solid rgba(255, 51, 102, 0.6);
-      color: var(--accent-red);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn-confirm-ingreso { width: 100%; background: rgba(0, 255, 136, 0.22); border: 1px solid rgba(0, 255, 136, 0.6); color: var(--accent-green); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-confirm-gasto { width: 100%; background: rgba(255, 51, 102, 0.22); border: 1px solid rgba(255, 51, 102, 0.6); color: var(--accent-red); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      align-items: start;
-    }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .field-group { min-width: 0; display: flex; flex-direction: column; }
-    .field-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      margin-bottom: 5px;
-      display: block;
-    }
-    .field-input, .field-select {
-      width: 100%;
-      min-width: 0;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 9px 10px;
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
-      outline: none;
-    }
+    .field-label { font-size: 9.5px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; margin-bottom: 5px; display: block; }
+    .field-input, .field-select { width: 100%; min-width: 0; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-color); border-radius: 9px; padding: 9px 10px; color: var(--text-main); font-size: 12px; font-weight: 700; outline: none; }
     input[type="date"].field-input { -webkit-appearance: none; appearance: none; min-height: 36px; }
     .field-select option { background: #0B1325; color: var(--text-main); }
 
-    .btn-guardar {
-      width: 100%;
-      background: rgba(0, 255, 136, 0.16);
-      border: 1px solid rgba(0, 255, 136, 0.5);
-      color: var(--accent-green);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn-guardar { width: 100%; background: rgba(0, 255, 136, 0.16); border: 1px solid rgba(0, 255, 136, 0.5); color: var(--accent-green); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    .manual-progress-bg {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
+    .manual-progress-bg { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 4px; overflow: hidden; margin-top: 6px; }
     .manual-progress-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease, background 0.3s ease; }
 
-    .registro-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 9px 12px;
-      gap: 8px;
-    }
+    .registro-item { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 9px 12px; gap: 8px; }
     .registro-item.paid { opacity: 0.65; border-color: rgba(0, 255, 136, 0.35); }
     .registro-top { font-size: 11.5px; font-weight: 700; color: var(--text-main); }
-    .registro-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .registro-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .registro-monto { font-size: 12px; font-weight: 800; color: var(--text-main); }
-    .btn-eliminar {
-      background: rgba(255, 51, 102, 0.14);
-      border: 1px solid rgba(255, 51, 102, 0.35);
-      color: var(--accent-red);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-mini {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-mini.green {
-      background: rgba(0, 255, 136, 0.14);
-      border-color: rgba(0, 255, 136, 0.45);
-      color: var(--accent-green);
-    }
+    .btn-eliminar { background: rgba(255, 51, 102, 0.14); border: 1px solid rgba(255, 51, 102, 0.35); color: var(--accent-red); border-radius: 7px; padding: 4px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+    .btn-mini { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 7px; padding: 4px 7px; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .btn-mini.green { background: rgba(0, 255, 136, 0.14); border-color: rgba(0, 255, 136, 0.45); color: var(--accent-green); }
 
     .filtro-chips { display: flex; gap: 6px; }
-    .chip-filtro {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-sub);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .chip-filtro { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-sub); border-radius: 8px; padding: 4px 9px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .chip-filtro.active { background: rgba(58, 134, 255, 0.2); border-color: var(--accent-blue); color: var(--text-main); }
 
     .obl-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -397,31 +221,12 @@
     .obl-pill-ok { background: rgba(0, 255, 136, 0.14); color: var(--accent-green); border: 1px solid rgba(0, 255, 136, 0.35); }
     .obl-pill-auto { background: rgba(58, 134, 255, 0.16); color: var(--accent-blue); border: 1px solid rgba(58, 134, 255, 0.35); }
     .obl-sub-list { margin-left: 12px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px; }
-    .obl-sub-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
-      color: var(--text-main);
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 7px 10px;
-      border-radius: 8px;
-    }
+    .obl-sub-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: var(--text-main); background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.08); padding: 7px 10px; border-radius: 8px; }
     .collapse-box { display: none; flex-direction: column; gap: 8px; padding-top: 6px; }
     .collapse-box.open { display: flex; }
     .grid-add-3 { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 6px; align-items: center; }
 
-    .row-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
+    .row-item { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; }
     .row-left { display: flex; align-items: center; gap: 10px; }
     .badge { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
     .row-info h4 { font-size: 12px; font-weight: 700; color: var(--text-main); }
@@ -484,14 +289,11 @@
           <div class="total-amount" id="balTotalNum">$0</div>
           <div class="total-sub" id="balTotalCuentas">0 MOVIMIENTOS EN EL MES</div>
         </div>
-
         <div id="cuentasContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
-
         <div class="action-pair">
           <button id="btnAbrirIngreso" class="btn-ingreso" onclick="toggleFormMovimiento('ingreso')">+ INGRESO</button>
           <button id="btnAbrirGasto" class="btn-gasto" onclick="toggleFormMovimiento('gasto')">- GASTO</button>
         </div>
-
         <div id="panelMovimiento" class="mov-form-panel">
           <div class="form-grid-2">
             <div class="field-group">
@@ -513,11 +315,8 @@
           </div>
           <button id="btnGuardarMovimiento" class="btn-confirm-ingreso" onclick="guardarMovimiento()">GUARDAR INGRESO</button>
         </div>
-        
         <button id="btnToggleDetalle" class="btn-toggle-tabla" onclick="toggleTablaDetalle()">📊 VER REGISTRO DETALLE</button>
-        <div id="tablaWrapper" class="tabla-wrapper">
-          <table class="tabla-detalle" id="tablaDetalleContent"></table>
-        </div>
+        <div id="tablaWrapper" class="tabla-wrapper"><table class="tabla-detalle" id="tablaDetalleContent"></table></div>
       </div>
     </div>
 
@@ -526,22 +325,12 @@
       <div class="section-block">
         <div class="section-title" id="mesTituloCalendario">CALENDARIO MENSUAL</div>
         <div class="calendar-stats">
-          <div class="stat-card">
-            <div class="stat-title">Total Gastos Mes</div>
-            <div class="stat-val" id="calTotalGastos" style="color: var(--accent-red);">$0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-title">Promedio Diario</div>
-            <div class="stat-val" id="calPromedioDiario">$0</div>
-          </div>
+          <div class="stat-card"><div class="stat-title">Total Gastos Mes</div><div class="stat-val" id="calTotalGastos" style="color: var(--accent-red);">$0</div></div>
+          <div class="stat-card"><div class="stat-title">Promedio Diario</div><div class="stat-val" id="calPromedioDiario">$0</div></div>
         </div>
-        <div class="card" style="background:transparent; border:none; padding:0;">
-          <div class="calendar-grid" id="calendarGrid"></div>
-        </div>
+        <div class="card" style="background:transparent; border:none; padding:0;"><div class="calendar-grid" id="calendarGrid"></div></div>
         <button id="btnToggleCalDetalle" class="btn-toggle-tabla" onclick="toggleTablaCalendario()">📊 VER GASTOS DEL MES</button>
-        <div id="tablaCalWrapper" class="tabla-wrapper">
-          <table class="tabla-detalle" id="tablaCalContent"></table>
-        </div>
+        <div id="tablaCalWrapper" class="tabla-wrapper"><table class="tabla-detalle" id="tablaCalContent"></table></div>
       </div>
     </div>
 
@@ -565,47 +354,31 @@
           </div>
           <button class="btn-guardar" onclick="agregarRegistroPresupuesto()">💾 GUARDAR GASTO</button>
         </div>
-
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <div>
-              <div style="font-size:12px; font-weight:800;">🛒 MERCADO</div>
-              <div id="mercadoDetalle" style="font-size:10px; color:var(--text-sub);">Gastado: $0 | Límite: $1.000.000</div>
-            </div>
+            <div><div style="font-size:12px; font-weight:800;">🛒 MERCADO</div><div id="mercadoDetalle" style="font-size:10px; color:var(--text-sub);">Gastado: $0 | Límite: $1.000.000</div></div>
             <span id="mercadoPct" style="font-size:11px; font-weight:800; color:var(--text-sub);">0%</span>
           </div>
           <span id="mercadoEstado" style="font-size:10px; font-weight:700; color:var(--accent-green);">Quedan: $1.000.000</span>
           <div class="manual-progress-bg"><div id="mercadoBar" class="manual-progress-fill" style="width:0%; background:var(--accent-green);"></div></div>
           <div id="mercadoBadge"></div>
         </div>
-
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <div>
-              <div style="font-size:12px; font-weight:800;">⛽ GASOLINA</div>
-              <div id="gasolinaDetalle" style="font-size:10px; color:var(--text-sub);">Gastado: $0 | Límite: $120.000</div>
-            </div>
+            <div><div style="font-size:12px; font-weight:800;">⛽ GASOLINA</div><div id="gasolinaDetalle" style="font-size:10px; color:var(--text-sub);">Gastado: $0 | Límite: $120.000</div></div>
             <span id="gasolinaPct" style="font-size:11px; font-weight:800; color:var(--text-sub);">0%</span>
           </div>
           <span id="gasolinaEstado" style="font-size:10px; font-weight:700; color:var(--accent-green);">Quedan: $120.000</span>
           <div class="manual-progress-bg"><div id="gasolinaBar" class="manual-progress-fill" style="width:0%; background:var(--accent-green);"></div></div>
           <div id="gasolinaBadge"></div>
         </div>
-
         <div class="total-card" style="text-align:left;">
-          <div style="display:flex; justify-content:space-between; align-items:baseline;">
-            <div class="total-title">Total Gastado</div>
-            <div class="total-sub">Límite: $1.120.000</div>
-          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline;"><div class="total-title">Total Gastado</div><div class="total-sub">Límite: $1.120.000</div></div>
           <div class="total-amount" id="presupuestoTotalNum" style="font-size:24px; color:var(--accent-green);">$0</div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span id="totalEstado" style="font-size:10.5px; font-weight:700; color:var(--accent-green);">Disponible: $1.120.000</span>
-            <span id="totalPct" style="font-size:10.5px; font-weight:700; color:var(--text-sub);">0%</span>
-          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span id="totalEstado" style="font-size:10.5px; font-weight:700; color:var(--accent-green);">Disponible: $1.120.000</span><span id="totalPct" style="font-size:10.5px; font-weight:700; color:var(--text-sub);">0%</span></div>
           <div class="manual-progress-bg" style="height:10px; margin-top:8px;"><div id="totalBar" class="manual-progress-fill" style="width:0%; background:var(--accent-blue);"></div></div>
           <div id="totalBadge" style="margin-top:4px;"></div>
         </div>
-
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <span style="font-size:11px; font-weight:800; color:var(--text-sub);">REGISTROS GUARDADOS</span>
           <div class="filtro-chips">
@@ -618,7 +391,7 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 4: OBLIGACIONES (SIN TOTALES ARRIBA, INGRESOS DESPLEGABLES, CASCADA EXACTA) -->
+    <!-- PESTAÑA 4: OBLIGACIONES -->
     <div id="obligacionesView" class="view-section">
       <div class="section-block">
         <div class="section-title">
@@ -626,12 +399,9 @@
           <span id="estadoOblPill" class="obl-pill obl-pill-auto">Pendientes</span>
         </div>
 
-        <!-- INGRESOS: SOLO FILA TOTAL + DESPLEGABLE -->
+        <!-- INGRESOS: SOLO FILA TOTAL + DESPLEGABLE (SIN CONTADOR) -->
         <div class="registro-item">
-          <div>
-            <div class="registro-top">TOTAL INGRESOS</div>
-            <div id="oblIngResumenSub" style="font-size:9.5px; color:var(--text-sub);">Despliega para ver o sumar</div>
-          </div>
+          <div class="registro-top">TOTAL INGRESOS</div>
           <div class="registro-right">
             <span id="oblTotalIngresosVal" class="registro-monto" style="color:var(--accent-green); font-size:13.5px;">$0</span>
             <button class="btn-mini" onclick="toggleBox('oblListaIngresos')">Desplegar</button>
@@ -641,61 +411,34 @@
 
         <div id="oblBoxNuevoIng" class="collapse-box">
           <div class="grid-add-3">
-            <input id="oblNuevoIngNombre" class="field-input" placeholder="Ej. Bono / Extra">
-            <input id="oblNuevoIngMonto" type="number" class="field-input" min="1" placeholder="Monto">
+            <input id="oblNuevoIngNombre" class="field-input" placeholder="Nombre ingreso">
+            <input id="oblNuevoIngMonto" type="number" class="field-input" min="0" placeholder="Monto">
             <button class="btn-mini green" onclick="agregarOblIngreso()">Guardar</button>
           </div>
         </div>
 
         <div id="oblListaIngresos" class="collapse-box"></div>
 
-        <!-- OBLIGACIONES (INCLUYE BAN. MERCADO EDITABLE) -->
+        <!-- OBLIGACIONES -->
         <div class="section-title" style="margin-top:2px;">
-          <span>OBLIGACIONES (INCLUYE BAN. MERCADO)</span>
-          <button class="btn-mini" onclick="toggleBox('oblBoxNueva')">+ Obligación</button>
+          <span>OBLIGACIONES</span>
+          <button class="btn-mini" onclick="toggleBox('oblBoxNueva')">+ Nueva</button>
         </div>
 
         <div id="oblBoxNueva" class="collapse-box">
           <div class="grid-add-3">
             <input id="oblNuevaNombre" class="field-input" placeholder="Nombre obligación">
-            <input id="oblNuevaMonto" type="number" class="field-input" min="1" placeholder="Monto">
+            <input id="oblNuevaMonto" type="number" class="field-input" min="0" placeholder="Monto">
             <button class="btn-mini green" onclick="agregarObligacion()">Guardar</button>
           </div>
         </div>
 
         <div id="oblListaObligaciones" style="display:flex; flex-direction:column; gap:7px;"></div>
 
-        <!-- TOTAL GASTOS / PENDIENTE DEBAJO DE OBLIGACIONES -->
+        <!-- TOTAL DEBAJO DE OBLIGACIONES (SE DESCUENTA AL PAGAR) -->
         <div class="summary-strip">
-          <div>
-            <div class="lbl">Total Obligaciones</div>
-            <div id="oblPagadoSub" style="font-size:10px; color:var(--text-sub);">Pagado: $0</div>
-          </div>
-          <div style="text-align:right;">
-            <div id="oblTotalGastosVal" class="val" style="color:var(--accent-red);">$0</div>
-            <div id="oblPendienteVal" style="font-size:10.5px; font-weight:700; color:var(--accent-gold);">Pendiente: $0</div>
-          </div>
-        </div>
-
-        <!-- CIERRE: -1M RESTANTE -> BAN. DEUDA (TOPE 6.9M) -> AHORRO -->
-        <div class="card" style="gap:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:10.5px; color:var(--text-sub); font-weight:700;">Saldo tras obligaciones</span>
-            <span id="oblSaldoTrasObl" style="font-size:12px; font-weight:800;">$0</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:10.5px; color:var(--text-sub); font-weight:700;">Restante (-$1.000.000)</span>
-            <span id="oblRestanteFinal" style="font-size:12px; font-weight:800; color:var(--accent-gold);">$0</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:10.5px; color:var(--text-sub); font-weight:700;">Ban. Deuda (cascada)</span>
-            <span id="oblBanDeudaVal" style="font-size:12px; font-weight:800; color:var(--accent-blue);">$0</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:10.5px; color:var(--text-sub); font-weight:700;">Ahorro (tras cubrir deuda)</span>
-            <span id="oblAhorroVal" style="font-size:12.5px; font-weight:800; color:var(--accent-green);">$0</span>
-          </div>
-          <div id="oblDeudaInfo" style="font-size:10px; color:var(--text-sub); border-top:1px solid rgba(255,255,255,0.08); padding-top:6px;"></div>
+          <div class="lbl">TOTAL</div>
+          <div id="oblTotalRestanteVal" class="val" style="color:var(--accent-gold);">$0</div>
         </div>
 
         <!-- CONFIGURACIÓN CUPO Y DEUDA BANCOLOMBIA -->
@@ -722,7 +465,7 @@
 
   <script>
     const MOVIMIENTOS_KEY = "finanzas_movimientos_local_v1";
-    const OBLIGACIONES_KEY = "plan_obligaciones_v2";
+    const OBLIGACIONES_KEY = "plan_obligaciones_v3";
 
     let tipoMovimientoActivo = null;
     let filtroRegistrosActual = "todos";
@@ -766,7 +509,10 @@
             nombre,
             monto: nombre === "Cuidado Maddi" ? cuidado : monto,
             pagada: false
-          }))
+          })),
+          pagadaRestante: false,
+          pagadaDeuda: false,
+          pagadaAhorro: false
         };
       });
       return { cfg: { cupo: CUPO_DEF, deudaInicial: 3500000 }, meses };
@@ -790,7 +536,6 @@
       const hoy = new Date();
       const selectMes = document.getElementById("selectMes");
       const selectAño = document.getElementById("selectAño");
-
       selectMes.innerHTML = MESES_NOMBRES.map((m, idx) => `<option value="${idx}" ${idx === hoy.getMonth() ? "selected" : ""}>${m}</option>`).join("");
       selectAño.innerHTML = "";
       for (let y = hoy.getFullYear() - 2; y <= hoy.getFullYear() + 3; y++) {
@@ -812,10 +557,7 @@
     function toggleBox(id) { document.getElementById(id).classList.toggle("open"); }
 
     /* BALANCE & CALENDARIO */
-    function obtenerMovimientos() {
-      try { return JSON.parse(localStorage.getItem(MOVIMIENTOS_KEY) || "[]"); }
-      catch { return []; }
-    }
+    function obtenerMovimientos() { try { return JSON.parse(localStorage.getItem(MOVIMIENTOS_KEY) || "[]"); } catch { return []; } }
     function guardarMovimientos(lista) { localStorage.setItem(MOVIMIENTOS_KEY, JSON.stringify(lista)); }
 
     function toggleFormMovimiento(tipo, fechaPredefinida = null) {
@@ -871,14 +613,12 @@
       document.getElementById('balTotalNum').innerText = `$${format(balanceNum)}`;
       document.getElementById('balTotalNum').style.color = balanceNum >= 0 ? "#00FF88" : "#FF3366";
       document.getElementById('balTotalCuentas').innerText = `${movMes.length} MOVIMIENTOS EN EL MES`;
-
       const cfg = [
         { nombre: "Bancolombia", tipo: "Cuenta de ahorros", val: cuentasRaw["Bancolombia"], inicial: "BC", bg: "#FDDA24", color: "#000" },
         { nombre: "Nequi", tipo: "Cartera digital", val: cuentasRaw["Nequi"], inicial: "NQ", bg: "#E00075", color: "#FFF" },
         { nombre: "Efectivo", tipo: "Físico", val: cuentasRaw["Efectivo"], inicial: "EF", bg: "#00C853", color: "#FFF" }
       ];
       document.getElementById('cuentasContainer').innerHTML = cfg.map(c => `<div class="row-item"><div class="row-left"><div class="badge" style="background:${c.bg}; color:${c.color};">${c.inicial}</div><div class="row-info"><h4>${c.nombre.toUpperCase()}</h4><span>${c.tipo.toUpperCase()}</span></div></div><div class="row-right"><div class="val">$${format(c.val)}</div><div class="sub">${balanceNum > 0 ? ((c.val / balanceNum) * 100).toFixed(0) + "%" : "0%"}</div></div></div>`).join("");
-
       const tabla = document.getElementById('tablaDetalleContent');
       const ord = [...movMes].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
       tabla.innerHTML = ord.length === 0 ? "<tr><td style='padding:12px; text-align:center; color:var(--text-sub);'>No hay movimientos en este mes.</td></tr>"
@@ -923,19 +663,15 @@
 
     function renderBarraIndividual(gastado, limite, estadoId, pctId, barId, badgeId, colorBase) {
       const pct = limite > 0 ? Math.round((gastado / limite) * 100) : 0;
-      const estadoEl = document.getElementById(estadoId);
-      const barEl = document.getElementById(barId);
-      const badgeEl = document.getElementById(badgeId);
-      document.getElementById(pctId).innerText = `${pct}%`;
-      barEl.style.width = `${Math.min(pct, 100)}%`;
+      const estadoEl = document.getElementById(estadoId); const barEl = document.getElementById(barId); const badgeEl = document.getElementById(badgeId);
+      document.getElementById(pctId).innerText = `${pct}%`; barEl.style.width = `${Math.min(pct, 100)}%`;
       if (gastado > limite) { estadoEl.innerText = `Excedido: $${format(gastado - limite)}`; estadoEl.style.color = "var(--accent-red)"; barEl.style.background = "var(--accent-red)"; badgeEl.innerHTML = `<div class="excedido-badge">⚠️ EXCEDIDO EN $${format(gastado - limite)}</div>`; }
       else if (gastado === limite && limite > 0) { estadoEl.innerText = `Límite alcanzado`; estadoEl.style.color = "var(--accent-gold)"; barEl.style.background = "var(--accent-gold)"; badgeEl.innerHTML = `<div class="pagado-badge">✨ COMPLETADO</div>`; }
       else { estadoEl.innerText = `Quedan: $${format(limite - gastado)}`; estadoEl.style.color = "var(--accent-green)"; barEl.style.background = colorBase; badgeEl.innerHTML = ""; }
     }
 
     function renderPresupuestoManual() {
-      const mesFiltro = parseInt(document.getElementById("selectMes").value, 10);
-      const añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
+      const mesFiltro = parseInt(document.getElementById("selectMes").value, 10); const añoFiltro = parseInt(document.getElementById("selectAño").value, 10);
       document.getElementById("tituloPresupuesto").innerText = `PRESUPUESTO • ${MESES_NOMBRES[mesFiltro].toUpperCase()} ${añoFiltro}`;
       const r = obtenerRegistrosMes();
       const tm = r.filter(x => x.categoria === "mercado").reduce((a, b) => a + Number(b.monto || 0), 0);
@@ -959,30 +695,66 @@
 
     function agregarOblIngreso() {
       const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
-      const nombre = document.getElementById("oblNuevoIngNombre").value.trim() || "Ingreso extra";
+      const nombre = document.getElementById("oblNuevoIngNombre").value.trim() || "Ingreso";
       const monto = Number(document.getElementById("oblNuevoIngMonto").value) || 0;
-      if (monto <= 0) return;
+      if (monto < 0) return;
       oblState.meses[mes].ingresos.push({ id: "ing_" + Date.now(), nombre, base: monto, extras: [] });
       document.getElementById("oblNuevoIngNombre").value = ""; document.getElementById("oblNuevoIngMonto").value = "";
       saveOblState(); renderObligaciones();
     }
 
+    function editarOblIngreso(id) {
+      const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
+      const ing = oblState.meses[mes].ingresos.find(x => x.id === id);
+      if (!ing) return;
+      const nuevoNombre = prompt("Nombre del ingreso:", ing.nombre);
+      if (nuevoNombre === null) return;
+      const nuevoBase = prompt("Monto base del ingreso:", String(ing.base));
+      if (nuevoBase === null) return;
+      const num = Number(nuevoBase);
+      if (Number.isNaN(num) || num < 0) return;
+      ing.nombre = nuevoNombre.trim() || ing.nombre;
+      ing.base = num;
+      saveOblState(); renderObligaciones();
+    }
+
     function sumarExtraOblIngreso(id) {
       const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
-      const val = Number(prompt("¿Cuánto deseas sumar a este ingreso? (Ej. 200000)"));
+      const val = Number(prompt("¿Cuánto deseas sumar a este ingreso?"));
       if (!val || val <= 0) return;
       const nota = prompt("Concepto del extra (opcional):") || "Extra";
       const ing = oblState.meses[mes].ingresos.find(x => x.id === id);
       if (ing) { ing.extras.push({ monto: val, nota }); saveOblState(); renderObligaciones(); }
     }
 
+    function eliminarOblIngreso(id) {
+      const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
+      oblState.meses[mes].ingresos = oblState.meses[mes].ingresos.filter(x => x.id !== id);
+      saveOblState(); renderObligaciones();
+    }
+
     function agregarObligacion() {
       const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
       const nombre = document.getElementById("oblNuevaNombre").value.trim() || "Obligación";
       const monto = Number(document.getElementById("oblNuevaMonto").value) || 0;
-      if (monto <= 0) return;
+      if (monto < 0) return;
       oblState.meses[mes].obligaciones.push({ id: "obl_" + Date.now(), nombre, monto, pagada: false });
       document.getElementById("oblNuevaNombre").value = ""; document.getElementById("oblNuevaMonto").value = "";
+      saveOblState(); renderObligaciones();
+    }
+
+    function editarObligacion(id) {
+      const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
+      const obl = oblState.meses[mes].obligaciones.find(x => x.id === id);
+      if (!obl) return;
+      const nuevoNombre = prompt("Nombre de la obligación:", obl.nombre);
+      if (nuevoNombre === null) return;
+      const nuevoMonto = prompt("Monto de la obligación:", String(obl.monto));
+      if (nuevoMonto === null) return;
+      const num = Number(nuevoMonto);
+      if (Number.isNaN(num) || num < 0) return;
+      obl.nombre = nuevoNombre.trim() || obl.nombre;
+      obl.monto = num;
       saveOblState(); renderObligaciones();
     }
 
@@ -994,10 +766,22 @@
       if (obl) { obl.monto += val; saveOblState(); renderObligaciones(); }
     }
 
+    function eliminarObligacion(id) {
+      const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
+      oblState.meses[mes].obligaciones = oblState.meses[mes].obligaciones.filter(x => x.id !== id);
+      saveOblState(); renderObligaciones();
+    }
+
     function toggleOblCheck(id) {
       const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
       const obl = oblState.meses[mes].obligaciones.find(x => x.id === id);
       if (obl) { obl.pagada = !obl.pagada; saveOblState(); renderObligaciones(); }
+    }
+
+    function toggleFlagMes(campo) {
+      const mes = MESES_KEYS[Number(document.getElementById("selectMes").value)];
+      oblState.meses[mes][campo] = !oblState.meses[mes][campo];
+      saveOblState(); renderObligaciones();
     }
 
     function calcularCascadaObl(mesIdx) {
@@ -1014,7 +798,7 @@
         const banDeuda = Math.min(sobranteParaCascada, deudaRestante, cupo);
         deudaRestante = Math.max(0, deudaRestante - banDeuda);
         const ahorro = Math.max(0, sobranteParaCascada - banDeuda);
-        out.push({ ingresos, totalObl, saldoTrasObl, restante, banDeuda, ahorro, deudaRestante });
+        out.push({ ingresos, totalObl, restante, banDeuda, ahorro, deudaRestante });
       }
       return out[mesIdx];
     }
@@ -1029,9 +813,8 @@
       document.getElementById("oblCfgCupo").value = oblState.cfg.cupo;
       document.getElementById("oblCfgDeuda").value = oblState.cfg.deudaInicial;
 
-      // Ingresos desplegables
+      // Ingresos desplegables (sin contador)
       document.getElementById("oblTotalIngresosVal").innerText = `$${format(calc.ingresos)}`;
-      document.getElementById("oblIngResumenSub").innerText = `${d.ingresos.length} concepto(s) · Toca Desplegar`;
       document.getElementById("oblListaIngresos").innerHTML = d.ingresos.map(ing => {
         const extrasTxt = (ing.extras || []).map(e => `<div class="obl-sub-row"><span>↳ ${e.nota}</span><span>+$${format(e.monto)}</span></div>`).join("");
         return `
@@ -1042,42 +825,79 @@
             </div>
             <div class="registro-right">
               <span style="font-weight:800; color:var(--accent-green);">$${format(sumOblIngreso(ing))}</span>
+              <button class="btn-mini" onclick="editarOblIngreso('${ing.id}')" title="Editar">✎</button>
               <button class="btn-mini green" onclick="sumarExtraOblIngreso('${ing.id}')">+ Sumar</button>
+              <button class="btn-eliminar" onclick="eliminarOblIngreso('${ing.id}')" title="Eliminar">✕</button>
             </div>
           </div>
           ${extrasTxt ? `<div class="obl-sub-list">${extrasTxt}</div>` : ""}
         `;
       }).join("");
 
-      // Obligaciones
-      document.getElementById("oblListaObligaciones").innerHTML = d.obligaciones.map(o => `
-        <div class="registro-item ${o.pagada ? "paid" : ""}">
-          <div class="obl-left">
-            <input type="checkbox" class="obl-chk" ${o.pagada ? "checked" : ""} onchange="toggleOblCheck('${o.id}')">
-            <div class="registro-top">${o.nombre} ${o.pagada ? '<span class="obl-pill obl-pill-ok">Pagada</span>' : ""}</div>
+      // Lista de obligaciones + Restante + Ban. Deuda + Ahorro (solo si > 0)
+      const filas = [
+        ...d.obligaciones.map(o => `
+          <div class="registro-item ${o.pagada ? "paid" : ""}">
+            <div class="obl-left">
+              <input type="checkbox" class="obl-chk" ${o.pagada ? "checked" : ""} onchange="toggleOblCheck('${o.id}')">
+              <div class="registro-top">${o.nombre} ${o.pagada ? '<span class="obl-pill obl-pill-ok">Pagada</span>' : ""}</div>
+            </div>
+            <div class="registro-right">
+              <span class="registro-monto">$${format(o.monto)}</span>
+              <button class="btn-mini" onclick="editarObligacion('${o.id}')" title="Editar">✎</button>
+              <button class="btn-mini" onclick="sumarObligacion('${o.id}')">+ Sumar</button>
+              <button class="btn-eliminar" onclick="eliminarObligacion('${o.id}')" title="Eliminar">✕</button>
+            </div>
           </div>
-          <div class="registro-right">
-            <span class="registro-monto">$${format(o.monto)}</span>
-            <button class="btn-mini" onclick="sumarObligacion('${o.id}')">+ Sumar</button>
+        `),
+        `
+          <div class="registro-item ${d.pagadaRestante ? "paid" : ""}">
+            <div class="obl-left">
+              <input type="checkbox" class="obl-chk" ${d.pagadaRestante ? "checked" : ""} onchange="toggleFlagMes('pagadaRestante')">
+              <div class="registro-top">Restante ${d.pagadaRestante ? '<span class="obl-pill obl-pill-ok">Pagada</span>' : ""}</div>
+            </div>
+            <div class="registro-right"><span class="registro-monto">$${format(calc.restante)}</span></div>
           </div>
-        </div>
-      `).join("");
+        `,
+        `
+          <div class="registro-item ${d.pagadaDeuda ? "paid" : ""}">
+            <div class="obl-left">
+              <input type="checkbox" class="obl-chk" ${d.pagadaDeuda ? "checked" : ""} onchange="toggleFlagMes('pagadaDeuda')">
+              <div class="registro-top">Ban. Deuda ${d.pagadaDeuda ? '<span class="obl-pill obl-pill-ok">Pagada</span>' : ""}</div>
+            </div>
+            <div class="registro-right"><span class="registro-monto">$${format(calc.banDeuda)}</span></div>
+          </div>
+        `
+      ];
 
-      const pagado = d.obligaciones.reduce((a, o) => a + (o.pagada ? Number(o.monto) : 0), 0);
-      const pendiente = Math.max(0, calc.totalObl - pagado);
-      document.getElementById("oblTotalGastosVal").innerText = `$${format(calc.totalObl)}`;
-      document.getElementById("oblPagadoSub").innerText = `Pagado: $${format(pagado)}`;
-      document.getElementById("oblPendienteVal").innerText = `Pendiente: $${format(pendiente)}`;
+      if (calc.ahorro > 0) {
+        filas.push(`
+          <div class="registro-item ${d.pagadaAhorro ? "paid" : ""}">
+            <div class="obl-left">
+              <input type="checkbox" class="obl-chk" ${d.pagadaAhorro ? "checked" : ""} onchange="toggleFlagMes('pagadaAhorro')">
+              <div class="registro-top">Ahorro ${d.pagadaAhorro ? '<span class="obl-pill obl-pill-ok">Pagada</span>' : ""}</div>
+            </div>
+            <div class="registro-right"><span class="registro-monto" style="color:var(--accent-green);">$${format(calc.ahorro)}</span></div>
+          </div>
+        `);
+      }
 
-      document.getElementById("oblSaldoTrasObl").innerText = `$${format(calc.saldoTrasObl)}`;
-      document.getElementById("oblRestanteFinal").innerText = `$${format(calc.restante)}`;
-      document.getElementById("oblBanDeudaVal").innerText = `$${format(calc.banDeuda)}`;
-      document.getElementById("oblAhorroVal").innerText = `$${format(calc.ahorro)}`;
-      document.getElementById("oblDeudaInfo").innerText = `Deuda proyectada tras ${mesKey}: $${format(calc.deudaRestante)} · Tope tarjeta: $${format(oblState.cfg.cupo)}`;
+      document.getElementById("oblListaObligaciones").innerHTML = filas.join("");
+
+      // TOTAL que se va descontando al marcar checks
+      const totalItems = calc.totalObl + calc.restante + calc.banDeuda + (calc.ahorro > 0 ? calc.ahorro : 0);
+      const pagadoItems =
+        d.obligaciones.reduce((a, o) => a + (o.pagada ? Number(o.monto) : 0), 0) +
+        (d.pagadaRestante ? calc.restante : 0) +
+        (d.pagadaDeuda ? calc.banDeuda : 0) +
+        (calc.ahorro > 0 && d.pagadaAhorro ? calc.ahorro : 0);
+
+      const restantePorPagar = Math.max(0, totalItems - pagadoItems);
+      document.getElementById("oblTotalRestanteVal").innerText = `$${format(restantePorPagar)}`;
 
       const pill = document.getElementById("estadoOblPill");
-      pill.innerText = pendiente === 0 ? "Mes al día" : "Pendientes";
-      pill.className = "obl-pill " + (pendiente === 0 ? "obl-pill-ok" : "obl-pill-auto");
+      pill.innerText = restantePorPagar === 0 ? "Mes al día" : "Pendientes";
+      pill.className = "obl-pill " + (restantePorPagar === 0 ? "obl-pill-ok" : "obl-pill-auto");
     }
 
     inicializarFiltros();
