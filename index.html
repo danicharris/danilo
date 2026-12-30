@@ -405,34 +405,6 @@
       color: var(--text-main);
     }
 
-    /* ESTILOS NUBANK (OCULTOS TEMPORALMENTE) */
-    .nubank-sub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .nubank-sub-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .nubank-sub-label {
-      font-size: 9px;
-      color: var(--text-sub);
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-    .nubank-sub-val {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
     .row-item {
       display: flex;
       justify-content: space-between;
@@ -476,20 +448,6 @@
     .row-right .sub {
       font-size: 10px;
       color: var(--text-sub);
-    }
-
-    .progress-bg {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 2px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 2px;
-      transition: width 0.4s ease;
     }
 
     .pagado-badge {
@@ -763,8 +721,6 @@
       <button class="tab-btn" onclick="switchTab('calendario')">Calendario</button>
       <button class="tab-btn" onclick="switchTab('presupuesto')">Presupuesto</button>
       <button class="tab-btn" onclick="switchTab('sueno')">Sueño</button>
-      <!-- PESTAÑA NUBANK OCULTA: Quita style="display: none;" para volver a mostrarla -->
-      <button class="tab-btn" onclick="switchTab('nubank')" style="display: none;">Nubank</button>
     </div>
 
     <div id="balanceView" class="view-section active">
@@ -942,46 +898,7 @@
           </div>
         </div>
 
-        <div class="card" style="gap:6px;">
-          <div style="font-size:11px; color:var(--text-sub);">
-            <strong>Acostarse (conciliar):</strong> 1 h antes de <strong>Dormir 1</strong>.
-            <strong>Despertar 1:</strong> 1 h antes de la entrada de ella.
-            <strong>Dormir 2:</strong> +1 h 15 min tras Despertar 1.
-          </div>
-        </div>
-
         <div id="suenoDiasContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </div>
-    </div>
-
-    <!-- VISTA NUBANK OCULTA: Se mantiene intacta en el DOM -->
-    <div id="nubankView" class="view-section" style="display: none !important;">
-      <div class="section-block">
-        <div class="section-title">TARJETA NUBANK</div>
-        <div class="total-card">
-          <div class="total-title">Disponible Nubank</div>
-          <div class="total-amount" id="nubankDisponible">$0</div>
-          <div class="nubank-sub-grid">
-            <div class="nubank-sub-item">
-              <span class="nubank-sub-label">Usado Límites</span>
-              <span class="nubank-sub-val" id="nubankUsadoLimites" style="color: var(--accent-blue);">$0</span>
-            </div>
-            <div class="nubank-sub-item">
-              <span class="nubank-sub-label">Usado Total</span>
-              <span class="nubank-sub-val" id="nubankUsado">$0</span>
-            </div>
-            <div class="nubank-sub-item">
-              <span class="nubank-sub-label">Adicional</span>
-              <span class="nubank-sub-val" id="nubankUsadoAdicional" style="color: var(--accent-green);">$0</span>
-            </div>
-          </div>
-        </div>
-        <div id="sublimitesContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
-        
-        <button class="btn-toggle-tabla" onclick="toggleTablaNubank()">📊 VER REGISTRO NUBANK</button>
-        <div id="tablaNubankWrapper" class="tabla-wrapper">
-          <table class="tabla-detalle" id="tablaNubankContent"></table>
-        </div>
       </div>
     </div>
 
@@ -989,7 +906,7 @@
 
   <script>
     const MOVIMIENTOS_KEY = "finanzas_movimientos_local_v1";
-    const SUENO_KEY = "rutina_sueno_lv_v1";
+    const SUENO_KEY = "rutina_sueno_lv_v2";
     let tipoMovimientoActivo = null;
     let filtroRegistrosActual = "todos";
 
@@ -1010,7 +927,14 @@
       { key: "vie", label: "Viernes" }
     ];
 
-    const HORAS_ENTRADA = ["02:00", "03:00", "04:00", "04:30", "05:00", "05:30"];
+    const HORAS_ENTRADA = [
+      "NONE",
+      "02:00", "02:30",
+      "03:00", "03:30",
+      "04:00", "04:30",
+      "05:00", "05:30",
+      "06:00"
+    ];
     const META_MINUTOS = 8 * 60;
     const PAUSA_MINUTOS = 75; // 1h 15m
 
@@ -1546,8 +1470,9 @@
         const parsed = JSON.parse(raw);
         DIAS_LV.forEach(d => {
           if (parsed[d.key]) {
+            const ent = parsed[d.key].entrada;
             base[d.key] = {
-              entrada: parsed[d.key].entrada || "05:00",
+              entrada: HORAS_ENTRADA.includes(ent) ? ent : "05:00",
               despertar2: parsed[d.key].despertar2 === "06:00" ? "06:00" : "08:00"
             };
           }
@@ -1590,6 +1515,25 @@
     }
 
     function calcularRutinaDia(entradaStr, despertar2Str) {
+      if (entradaStr === "NONE") {
+        const despertarMin = 8 * 60;
+        const dormirMin = despertarMin - META_MINUTOS;
+        const acostarseMin = dormirMin - 60;
+        return {
+          sinHorario: true,
+          acostarse: minTo12h(acostarseMin),
+          dormir1: minTo12h(dormirMin),
+          dormir1Dur: "8h 00m",
+          despertar1: "Sin interrupción",
+          entrada: "Descansa",
+          dormir2: "—",
+          dormir2Dur: "—",
+          despertar2: minTo12h(despertarMin),
+          totalDur: "8h 00m",
+          deficitMin: 0
+        };
+      }
+
       const entradaMin = hhmmToMin(entradaStr);
       const despertar1Min = entradaMin - 60;
       const dormir2Min = despertar1Min + PAUSA_MINUTOS;
@@ -1600,9 +1544,10 @@
       const dormir2Dur = Math.max(0, despertar2Min - dormir2Min);
       const dormir1Dur = Math.max(0, META_MINUTOS - dormir2Dur);
       const dormir1Min = despertar1Min - dormir1Dur;
-      const acostarseMin = dormir1Min - 60; // 1 hora antes para conciliar
+      const acostarseMin = dormir1Min - 60;
 
       return {
+        sinHorario: false,
         acostarse: minTo12h(acostarseMin),
         dormir1: minTo12h(dormir1Min),
         dormir1Dur: fmtDur(dormir1Dur),
@@ -1624,13 +1569,21 @@
       container.innerHTML = DIAS_LV.map(d => {
         const item = cfg[d.key];
         const r = calcularRutinaDia(item.entrada, item.despertar2);
-        const optionsEntrada = HORAS_ENTRADA.map(h =>
-          `<option value="${h}" ${item.entrada === h ? "selected" : ""}>${minTo12h(hhmmToMin(h))}</option>`
-        ).join("");
+        const optionsEntrada = HORAS_ENTRADA.map(h => {
+          const label = h === "NONE" ? "Sin horario" : minTo12h(hhmmToMin(h));
+          return `<option value="${h}" ${item.entrada === h ? "selected" : ""}>${label}</option>`;
+        }).join("");
 
         const alertaHtml = r.deficitMin > 0
           ? `<div class="excedido-badge">⚠️ FALTAN ${fmtDur(r.deficitMin)} PARA 8h</div>`
-          : `<div class="pagado-badge">✓ 8h COMPLETAS</div>`;
+          : "";
+
+        const despertarSelectHtml = r.sinHorario
+          ? `<select class="sueno-select" disabled title="Despertar final"><option selected>Desp. 8:00 a. m.</option></select>`
+          : `<select class="sueno-select" onchange="actualizarDiaSueno('${d.key}', 'despertar2', this.value)" title="Despertar final">
+               <option value="08:00" ${item.despertar2 === "08:00" ? "selected" : ""}>Desp. 8:00 a. m.</option>
+               <option value="06:00" ${item.despertar2 === "06:00" ? "selected" : ""}>Desp. 6:00 a. m.</option>
+             </select>`;
 
         return `
           <div class="sueno-dia-card">
@@ -1640,16 +1593,13 @@
                 <select class="sueno-select" onchange="actualizarDiaSueno('${d.key}', 'entrada', this.value)" title="Hora de entrada de ella">
                   ${optionsEntrada}
                 </select>
-                <select class="sueno-select" onchange="actualizarDiaSueno('${d.key}', 'despertar2', this.value)" title="Despertar final">
-                  <option value="08:00" ${item.despertar2 === "08:00" ? "selected" : ""}>Desp. 8:00 a. m.</option>
-                  <option value="06:00" ${item.despertar2 === "06:00" ? "selected" : ""}>Desp. 6:00 a. m.</option>
-                </select>
+                ${despertarSelectHtml}
               </div>
             </div>
 
             <div class="sueno-grid">
               <div class="sueno-slot full-span">
-                <span class="sueno-slot-label">Hora acostarse (conciliar sueño · -1h)</span>
+                <span class="sueno-slot-label">Hora acostarse (conciliar sueño)</span>
                 <span class="sueno-slot-val" style="color: var(--accent-blue);">${r.acostarse}</span>
               </div>
               <div class="sueno-slot">
@@ -1663,7 +1613,7 @@
                 <span class="sueno-slot-sub" style="color: var(--text-sub);">Entrada ella: ${r.entrada}</span>
               </div>
               <div class="sueno-slot">
-                <span class="sueno-slot-label">Dormir 2 (+1h 15m)</span>
+                <span class="sueno-slot-label">Dormir 2</span>
                 <span class="sueno-slot-val">${r.dormir2}</span>
                 <span class="sueno-slot-sub">Duerme: ${r.dormir2Dur}</span>
               </div>
@@ -1674,7 +1624,7 @@
               </div>
             </div>
 
-            <div>${alertaHtml}</div>
+            ${alertaHtml ? `<div>${alertaHtml}</div>` : ""}
           </div>
         `;
       }).join("");
