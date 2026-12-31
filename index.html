@@ -270,6 +270,29 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-cancelar-edicion {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .edit-banner {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
 
     /* ESTILOS PRESUPUESTO CON REGISTROS */
     .form-grid-2 {
@@ -371,6 +394,24 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--text-main);
+    }
+    .acciones-celda {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .btn-editar {
+      background: rgba(58, 134, 255, 0.16);
+      border: 1px solid rgba(58, 134, 255, 0.45);
+      color: var(--accent-blue);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-editar:hover {
+      background: rgba(58, 134, 255, 0.3);
     }
     .btn-eliminar {
       background: rgba(255, 51, 102, 0.14);
@@ -667,6 +708,7 @@
         </div>
 
         <div id="panelMovimiento" class="mov-form-panel">
+          <div id="editBanner" class="edit-banner">✏️ EDITANDO MOVIMIENTO</div>
           <div class="form-grid-2">
             <div class="field-group">
               <label class="field-label" for="movFecha">Fecha</label>
@@ -686,6 +728,7 @@
             </select>
           </div>
           <button id="btnGuardarMovimiento" class="btn-confirm-ingreso" onclick="guardarMovimiento()">GUARDAR INGRESO</button>
+          <button id="btnCancelarEdicion" class="btn-cancelar-edicion" onclick="cancelarEdicion()" style="display:none;">CANCELAR EDICIÓN</button>
         </div>
         
         <button id="btnToggleDetalle" class="btn-toggle-tabla" onclick="toggleTablaDetalle()">📊 VER REGISTRO DETALLE</button>
@@ -813,6 +856,7 @@
   <script>
     const MOVIMIENTOS_KEY = "finanzas_movimientos_local_v1";
     let tipoMovimientoActivo = null;
+    let idMovimientoEditando = null;
     let filtroRegistrosActual = "todos";
 
     const LIMITE_MERCADO = 1000000;
@@ -892,13 +936,30 @@
       localStorage.setItem(MOVIMIENTOS_KEY, JSON.stringify(lista));
     }
 
+    function actualizarEstadoEdicionUI() {
+      const editando = idMovimientoEditando !== null;
+      const btnConfirm = document.getElementById("btnGuardarMovimiento");
+      const banner = document.getElementById("editBanner");
+      const btnCancelar = document.getElementById("btnCancelarEdicion");
+
+      banner.style.display = editando ? "block" : "none";
+      btnCancelar.style.display = editando ? "block" : "none";
+
+      if (tipoMovimientoActivo === "ingreso") {
+        btnConfirm.className = "btn-confirm-ingreso";
+        btnConfirm.innerText = editando ? "ACTUALIZAR INGRESO" : "GUARDAR INGRESO";
+      } else {
+        btnConfirm.className = "btn-confirm-gasto";
+        btnConfirm.innerText = editando ? "ACTUALIZAR GASTO" : "GUARDAR GASTO";
+      }
+    }
+
     function toggleFormMovimiento(tipo, fechaPredefinida = null) {
       const panel = document.getElementById("panelMovimiento");
       const btnIng = document.getElementById("btnAbrirIngreso");
       const btnGas = document.getElementById("btnAbrirGasto");
-      const btnConfirm = document.getElementById("btnGuardarMovimiento");
 
-      if (tipoMovimientoActivo === tipo && panel.classList.contains("active") && !fechaPredefinida) {
+      if (tipoMovimientoActivo === tipo && panel.classList.contains("active") && !fechaPredefinida && !idMovimientoEditando) {
         panel.classList.remove("active");
         btnIng.classList.remove("open");
         btnGas.classList.remove("open");
@@ -906,22 +967,53 @@
         return;
       }
 
+      if (!idMovimientoEditando) {
+        document.getElementById("movFecha").value = fechaPredefinida || obtenerFechaHoyISO();
+        document.getElementById("movMonto").value = "";
+      }
+
       tipoMovimientoActivo = tipo;
       panel.classList.add("active");
       btnIng.classList.toggle("open", tipo === "ingreso");
       btnGas.classList.toggle("open", tipo === "gasto");
 
-      document.getElementById("movFecha").value = fechaPredefinida || obtenerFechaHoyISO();
-      document.getElementById("movMonto").value = "";
-
-      if (tipo === "ingreso") {
-        btnConfirm.className = "btn-confirm-ingreso";
-        btnConfirm.innerText = "GUARDAR INGRESO";
-      } else {
-        btnConfirm.className = "btn-confirm-gasto";
-        btnConfirm.innerText = "GUARDAR GASTO";
-      }
+      actualizarEstadoEdicionUI();
       document.getElementById("movMonto").focus();
+    }
+
+    function editarMovimiento(id) {
+      const mov = obtenerMovimientos().find(m => m.id === id);
+      if (!mov) return;
+
+      idMovimientoEditando = id;
+      tipoMovimientoActivo = mov.tipo;
+
+      switchTab('balance');
+
+      const panel = document.getElementById("panelMovimiento");
+      panel.classList.add("active");
+      document.getElementById("btnAbrirIngreso").classList.toggle("open", mov.tipo === "ingreso");
+      document.getElementById("btnAbrirGasto").classList.toggle("open", mov.tipo === "gasto");
+
+      document.getElementById("movFecha").value = mov.fecha;
+      document.getElementById("movMonto").value = mov.monto;
+      document.getElementById("movCuenta").value = mov.cuenta || "Efectivo";
+
+      actualizarEstadoEdicionUI();
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("movMonto").focus();
+    }
+
+    function cancelarEdicion() {
+      idMovimientoEditando = null;
+      const panel = document.getElementById("panelMovimiento");
+      panel.classList.remove("active");
+      document.getElementById("btnAbrirIngreso").classList.remove("open");
+      document.getElementById("btnAbrirGasto").classList.remove("open");
+      tipoMovimientoActivo = null;
+      document.getElementById("movMonto").value = "";
+      document.getElementById("movFecha").value = obtenerFechaHoyISO();
+      actualizarEstadoEdicionUI();
     }
 
     function guardarMovimiento() {
@@ -940,14 +1032,30 @@
       }
 
       const lista = obtenerMovimientos();
-      lista.push({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        tipo: tipoMovimientoActivo,
-        fecha,
-        monto,
-        cuenta
-      });
-      guardarMovimientos(lista);
+
+      if (idMovimientoEditando) {
+        const idx = lista.findIndex(m => m.id === idMovimientoEditando);
+        if (idx !== -1) {
+          lista[idx] = {
+            ...lista[idx],
+            tipo: tipoMovimientoActivo,
+            fecha,
+            monto,
+            cuenta
+          };
+        }
+        guardarMovimientos(lista);
+        idMovimientoEditando = null;
+      } else {
+        lista.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          tipo: tipoMovimientoActivo,
+          fecha,
+          monto,
+          cuenta
+        });
+        guardarMovimientos(lista);
+      }
 
       const partes = fecha.split("-");
       if (partes.length === 3) {
@@ -956,10 +1064,12 @@
       }
 
       document.getElementById("movMonto").value = "";
+      actualizarEstadoEdicionUI();
       renderTodo();
     }
 
     function eliminarMovimiento(id) {
+      if (idMovimientoEditando === id) cancelarEdicion();
       const lista = obtenerMovimientos().filter(m => m.id !== id);
       guardarMovimientos(lista);
       renderTodo();
@@ -1071,12 +1181,17 @@
               <td style="color:${color}; font-weight:800;">${esIngreso ? "Ingreso" : "Gasto"}</td>
               <td>${m.cuenta}</td>
               <td style="color:${color}; font-weight:800;">${signo}$${format(Number(m.monto) || 0)}</td>
-              <td><button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button></td>
+              <td>
+                <div class="acciones-celda">
+                  <button class="btn-editar" onclick="editarMovimiento('${m.id}')" title="Editar">✏️</button>
+                  <button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button>
+                </div>
+              </td>
             </tr>
           `;
         }).join("");
         tabla.innerHTML = `
-          <thead><tr><th>FECHA</th><th>TIPO</th><th>CUENTA</th><th>MONTO</th><th></th></tr></thead>
+          <thead><tr><th>FECHA</th><th>TIPO</th><th>CUENTA</th><th>MONTO</th><th>ACC.</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         `;
       }
@@ -1177,17 +1292,23 @@
             <td>${m.fecha}</td>
             <td>${m.cuenta}</td>
             <td style="color:var(--accent-red); font-weight:800;">-$${format(Number(m.monto) || 0)}</td>
-            <td><button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button></td>
+            <td>
+              <div class="acciones-celda">
+                <button class="btn-editar" onclick="editarMovimiento('${m.id}')" title="Editar">✏️</button>
+                <button class="btn-eliminar" onclick="eliminarMovimiento('${m.id}')" title="Eliminar">✕</button>
+              </div>
+            </td>
           </tr>
         `).join("");
         tablaCal.innerHTML = `
-          <thead><tr><th>FECHA</th><th>CUENTA</th><th>GASTO</th><th></th></tr></thead>
+          <thead><tr><th>FECHA</th><th>CUENTA</th><th>GASTO</th><th>ACC.</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         `;
       }
     }
 
     function registrarGastoDesdeCalendario(fechaISO) {
+      idMovimientoEditando = null;
       switchTab('balance');
       toggleFormMovimiento('gasto', fechaISO);
     }
